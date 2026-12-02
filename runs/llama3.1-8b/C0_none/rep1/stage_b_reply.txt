@@ -1,0 +1,40 @@
+```python
+import numpy as np
+from scipy import signal, fft
+import math
+
+def score_segment(x, fs, ff):
+    # rule "preprocessing: Remove DC offset"
+    x = x - np.mean(x)
+
+    # rule "preprocessing: Window and overlap"
+    x_windowed = np.concatenate([signal.hann(len(x))[i:i+len(x)//16] * x[i:i+len(x)//16] for i in range(0, len(x), len(x)//16)])
+
+    # rule "preprocessing: Apply FFT"
+    freqs = np.fft.fftfreq(len(x_windowed), 1/fs)
+    x_fft = np.fft.fft(x_windowed)
+
+    # rule "preprocessing: Compute envelope"
+    x_envelope = np.abs(x_fft)
+
+    # rule "preprocessing: Compute cepstrum"
+    x_cepstrum = np.real(np.fft.ifft(np.log(np.abs(np.fft.fft(x_envelope))**2)))
+
+    def get_bin(f, fs, n):
+        return int(np.floor(f * n / fs))
+
+    def harmonic_amplitude(base_freq, fs, n, freqs, x_envelope):
+        return np.max(np.abs(x_envelope[get_bin(base_freq, fs, n):get_bin(base_freq, fs, n) + len(x_envelope[get_bin(base_freq, fs, n):get_bin(base_freq, fs, n) + len(x_envelope) // 4))].reshape(-1, 4))[np.arange(1, 4)[:, None] == (np.arange(1, 4)[:, None] * base_freq / freqs[:, None]) % 1, :].max(axis=1))
+
+    def periodicity_amplitude(base_freq, fs, n, freqs, x_cepstrum):
+        return np.max(np.abs(x_cepstrum[get_bin(base_freq, fs, n):get_bin(base_freq, fs, n) + len(x_cepstrum[get_bin(base_freq, fs, n):get_bin(base_freq, fs, n) + len(x_cepstrum) // 4))]))
+
+    def kurtosis(x):
+        return np.mean((x - np.mean(x))**4) / (np.std(x)**4)
+
+    or_evidence = max(harmonic_amplitude(ff["BPFO"], fs, len(x), freqs, x_envelope), periodicity_amplitude(ff["fr"] / 2, fs, len(x), freqs, x_cepstrum))
+    ir_evidence = max(harmonic_amplitude(ff["BPFI"], fs, len(x), freqs, x_envelope), periodicity_amplitude(ff["fr"] / 2, fs, len(x), freqs, x_cepstrum))
+    b_evidence = max(harmonic_amplitude(ff["BSF"], fs, len(x), freqs, x_envelope), harmonic_amplitude(2 * ff["BSF"], fs, len(x), freqs, x_envelope), kurtosis(x))
+
+    return {"OR": or_evidence, "IR": ir_evidence, "B": b_evidence}
+```

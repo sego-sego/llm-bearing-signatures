@@ -1,0 +1,57 @@
+{
+  "preprocessing": [
+    {"step": "Band-pass filter around characteristic frequencies", "purpose": "Isolate relevant frequency components", "sources": []},
+    {"step": "Envelope detection", "purpose": "Enhance fault-related sidebands", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics is 30% higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics is 40% higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.75,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "spectrum",
+      "evidence": "BSF and its harmonics",
+      "modulation": "None",
+      "condition": "Amplitude of BSF and its harmonics is 20% higher than in healthy baseline",
+      "tolerance": "+-1%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "cepstrum",
+      "evidence": "Peak at 2*BSF",
+      "modulation": "None",
+      "condition": "Amplitude of 2*BSF peak is 15% higher than in healthy baseline",
+      "tolerance": "+-1%",
+      "confidence": 0.65,
+      "sources": []
+    }
+  ],
+  "caveats": ["Inner race faults can be challenging to distinguish from shaft unbalance, especially at lower speeds."]
+}

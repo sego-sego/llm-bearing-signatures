@@ -1,0 +1,72 @@
+```json
+{
+  "preprocessing": [
+    {"step": "Bandpass filter the accelerometer signal", "purpose": "Reduce noise and focus on relevant frequency ranges", "sources": []},
+    {"step": "Calculate the RMS value of the signal", "purpose": "Establish a baseline for overall vibration level.", "sources": []},
+    {"step": "Compute the envelope spectrum", "purpose": "Enhance detection of transient events related to bearing defects.", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BPFO (1x, 2x, 3x)",
+      "modulation": "None",
+      "condition": "Amplitude of BPFO harmonics is > 3x the baseline RMS value.",
+      "tolerance": "+- 2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BPFI (1x, 2x, 3x)",
+      "modulation": "None",
+      "condition": "Amplitude of BPFI harmonics is > 3x the baseline RMS value.",
+      "tolerance": "+- 2%",
+      "confidence": 0.75,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BSF (1x, 2x, 3x) and 2xBSF",
+      "modulation": "None",
+      "condition": "Amplitude of BSF harmonics and 2xBSF is > 3x the baseline RMS value.",
+      "tolerance": "+- 2%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "spectrum",
+      "evidence": "Sidebands around fr at +/- BPFO",
+      "modulation": "fr",
+      "condition": "Sideband amplitudes are > 2x the baseline RMS value",
+      "tolerance": "+- 2%",
+      "confidence": 0.6,
+      "sources": []
+    },
+    {
+      "id": "R5",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "spectrum",
+      "evidence": "Sidebands around fr at +/- BPFI",
+      "modulation": "fr",
+      "condition": "Sideband amplitudes are > 2x the baseline RMS value",
+      "tolerance": "+- 2%",
+      "confidence": 0.6,
+      "sources": []
+    }
+  ],
+  "caveats": ["Distinguishing between outer and inner race faults can be difficult when operating speed is low.  The presence of other vibration sources can mask the fault frequencies. The effectiveness of envelope analysis depends on proper filter settings and signal conditioning."]
+}
+```

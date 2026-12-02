@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute the envelope spectrum",
+      "purpose": "To highlight the high-frequency components related to bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute the cepstrum",
+      "purpose": "To detect periodic modulations in the signal indicative of bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute the time-domain statistics",
+      "purpose": "To detect non-stationary behavior in the signal indicative of bearing faults",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFO and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFI and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3 and 2*BSF",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BSF, 2*BSF and their harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detecting faults in the inner race (IR) and outer race (OR) can be challenging due to their proximity to the shaft and cage, which can cause overlapping spectral lines.",
+    "The rolling element (B) fault can be difficult to distinguish from other faults due to the similarity in the characteristic frequencies and the potential for high-frequency noise interference."
+  ]
+}

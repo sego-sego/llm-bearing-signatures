@@ -1,0 +1,85 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute the envelope spectrum of the accelerometer signal",
+      "purpose": "To enhance the detection of rolling element bearing faults by focusing on the modulated signal components",
+      "sources": []
+    },
+    {
+      "step": "Compute the time-domain statistics of the signal",
+      "purpose": "To detect the presence of high kurtosis, which can indicate the presence of fault-related impulses",
+      "sources": []
+    },
+    {
+      "step": "Compute the frequency spectrum of the signal",
+      "purpose": "To identify characteristic fault frequencies and their harmonics",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced at fr",
+      "condition": "Amplitude of BPFO and its harmonics > 2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced at fr",
+      "condition": "Amplitude of BPFI and its harmonics > 2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced at FTF",
+      "condition": "Amplitude of BSF and its harmonics > 2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.85,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "spectrum",
+      "evidence": "Harmonics k*2*BSF, k=1..3",
+      "modulation": "Sidebands spaced at FTF",
+      "condition": "Amplitude of 2*BSF and its harmonics > 2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R5",
+      "fault": "all",
+      "base_frequency": "none",
+      "domain": "time",
+      "evidence": "Kurtosis of the time-domain signal",
+      "modulation": "none",
+      "condition": "Kurtosis > 2x baseline",
+      "tolerance": "none",
+      "confidence": 0.7,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detection of inner race faults may be challenging due to the masking effect from outer race faults and the cage frequency.",
+    "Detection of ball faults can be obscured by the presence of cage frequency and its harmonics."
+  ]
+}

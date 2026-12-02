@@ -1,0 +1,61 @@
+{
+ "model": "gemma3-27b+qwen2.5-coder-32b+tb+edit_none",
+ "compile_seed": 2,
+ "rules_model": "gemma3-27b",
+ "code_model": "qwen2.5-coder-32b",
+ "arm": "toolbox_compiler+expert_edit",
+ "edit": "none",
+ "condition": "C1_open",
+ "rep": 4,
+ "seed": 1204,
+ "status": "ok",
+ "t_start": "2026-12-02 18:21:29",
+ "repairs_used": 0,
+ "validation": {
+  "contract_ok": true,
+  "max_seconds_per_call": 0.003,
+  "static_error": null
+ },
+ "synthetic_pass": 2,
+ "synthetic_swap": false,
+ "eval": {
+  "bal_acc": 0.7033,
+  "false_alarm": 0.0286,
+  "detection": 0.6885,
+  "type_acc_detected": 0.9972,
+  "recall_IR": 0.9833,
+  "recall_OR": 0.85,
+  "recall_B": 0.0083,
+  "confusion": [
+   [
+    34,
+    0,
+    0,
+    1
+   ],
+   [
+    1,
+    118,
+    1,
+    0
+   ],
+   [
+    42,
+    0,
+    238,
+    0
+   ],
+   [
+    119,
+    0,
+    0,
+    1
+   ]
+  ],
+  "placebo_bal_acc": 0.2851,
+  "knowledge_gain": 0.4182,
+  "frac_nan_scores": 0.0,
+  "runtime_errors": 0
+ },
+ "t_end": "2026-12-02 18:22:27"
+}

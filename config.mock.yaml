@@ -1,0 +1,24 @@
+data_dir: data/CWRU/Data
+corpus_dir: corpus/build
+runs_dir: runs_mock
+retriever: bm25
+k_per_query: 3
+max_chunks: 12
+repeats: 1
+seed_base: 1000
+max_repairs: 2
+conditions:
+- C0_none
+- C1_open
+- C2_corrupted
+- C3_irrelevant
+models:
+- name: mock_good
+  backend: mock
+  mock_dir: mocks/good
+- name: mock_swapped
+  backend: mock
+  mock_dir: mocks/swapped
+- name: mock_broken
+  backend: mock
+  mock_dir: mocks/broken

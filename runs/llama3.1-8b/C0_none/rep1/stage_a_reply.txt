@@ -1,0 +1,97 @@
+{
+  "preprocessing": [
+    {"step": "Remove DC offset", "purpose": "Ensure zero mean", "sources": []},
+    {"step": "Window and overlap", "purpose": "Extract 1-second segments", "sources": []},
+    {"step": "Apply FFT", "purpose": "Compute time-frequency representations", "sources": []},
+    {"step": "Compute envelope", "purpose": "Enhance amplitude modulations", "sources": []},
+    {"step": "Compute cepstrum", "purpose": "Extract periodicities", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "spectrum",
+      "evidence": "harmonics 1*2*3*BPFO",
+      "modulation": "none",
+      "condition": "spectral amplitude > 1.5*healthy amplitude",
+      "tolerance": "0",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "cepstrum",
+      "evidence": "periodicity close to 1/2*fr",
+      "modulation": "none",
+      "condition": "periodicity amplitude > 1.5*healthy amplitude",
+      "tolerance": "0",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "spectrum",
+      "evidence": "harmonics 1*2*3*BPFI",
+      "modulation": "none",
+      "condition": "spectral amplitude > 1.5*healthy amplitude",
+      "tolerance": "0",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "cepstrum",
+      "evidence": "periodicity close to 1/2*fr",
+      "modulation": "none",
+      "condition": "periodicity amplitude > 1.5*healthy amplitude",
+      "tolerance": "0",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R5",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "spectrum",
+      "evidence": "harmonics 1*2*3*BSF",
+      "modulation": "none",
+      "condition": "spectral amplitude > 1.5*healthy amplitude",
+      "tolerance": "0",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R6",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "spectrum",
+      "evidence": "harmonics 1*2*3*2*BSF",
+      "modulation": "none",
+      "condition": "spectral amplitude > 1.5*healthy amplitude",
+      "tolerance": "0",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R7",
+      "fault": "B",
+      "base_frequency": "none",
+      "domain": "time",
+      "evidence": "kurtosis > 1.5*healthy kurtosis",
+      "modulation": "none",
+      "condition": "kurtosis > 1.5*healthy kurtosis",
+      "tolerance": "0",
+      "confidence": 0.7,
+      "sources": []
+    }
+  ],
+  "caveats": ["OR and IR faults may be difficult to distinguish due to similar spectral lines",
+              "Ball faults may be harder to detect due to lower amplitude modulations"]
+}

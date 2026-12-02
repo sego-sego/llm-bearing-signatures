@@ -1,0 +1,45 @@
+# Real experiment on the DGX. Serve each model with vLLM, e.g.
+#   python -m vllm.entrypoints.openai.api_server --model meta-llama/Meta-Llama-3-8B-Instruct \
+#          --port 8001 --tensor-parallel-size 1
+# and point base_url at it. Any OpenAI-compatible server works (vLLM, Ollama, TGI, LM Studio).
+data_dir: /data/CWRU/Data            # layout: Normal/, 12k_DE/  (see src/cwru_data.py)
+corpus_dir: corpus/build             # output of src/build_corpus.py
+runs_dir: runs
+retriever: e5                        # e5 (as in the original study) or bm25 (no dependencies)
+k_per_query: 3
+max_chunks: 12
+repeats: 5                           # independent generations per model x condition
+seed_base: 1000
+max_repairs: 2
+max_json_retries: 2
+validate_timeout_s: 300
+eval_timeout_s: 3600
+mem_gb: 6
+conditions: [C0_none, C1_open, C2_corrupted, C3_irrelevant]
+models:
+  - name: llama3-8b
+    backend: openai
+    base_url: http://localhost:8001/v1
+    model: meta-llama/Meta-Llama-3-8B-Instruct
+    temperature: 0.7
+    max_tokens: 4096
+  - name: llama3.3-70b
+    backend: openai
+    base_url: http://localhost:8002/v1
+    model: meta-llama/Llama-3.3-70B-Instruct
+    temperature: 0.7
+    max_tokens: 4096
+  - name: qwen2.5-72b
+    backend: openai
+    base_url: http://localhost:8003/v1
+    model: Qwen/Qwen2.5-72B-Instruct
+    temperature: 0.7
+    max_tokens: 4096
+  - name: qwen2.5-coder-32b
+    backend: openai
+    base_url: http://localhost:8004/v1
+    model: Qwen/Qwen2.5-Coder-32B-Instruct
+    temperature: 0.7
+    max_tokens: 4096
+  # optional closed model through an OpenAI-compatible gateway:
+  # - {name: closed-ref, backend: openai, base_url: https://.../v1, model: ..., api_key_env: API_KEY}

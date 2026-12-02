@@ -1,0 +1,55 @@
+{
+  "preprocessing": [
+    {
+      "step": "Apply a bandpass filter around BPFO, BPFI, BSF, and FTF.",
+      "purpose": "Isolate the frequency bands of interest to enhance fault detection.",
+      "sources": []
+    },
+    {
+      "step": "Compute the envelope spectrum from the bandpass filtered signal.",
+      "purpose": "Reveal modulated components indicative of bearing faults.",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BPFO, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of k*BPFO harmonics is >2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BPFI, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of k*BPFI harmonics is >2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BSF, k=1..2",
+      "modulation": "sidebands spaced by FTF",
+      "condition": "amplitude of k*BSF harmonics is >2x baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Distinguishing between inner race and outer race faults may be challenging due to the similarity in their characteristic frequencies and modulation patterns."
+  ]
+}

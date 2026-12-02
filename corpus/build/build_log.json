@@ -1,0 +1,398 @@
+{
+ "documents": [
+  {
+   "id": "nasa_tm108491",
+   "role": "open",
+   "sha256_16": "47fe6a2620d57632",
+   "chunks": 27,
+   "license": "US Government work, unlimited distribution",
+   "source": "Zoladz T., Earhart E., Fiorucci T. NASA TM-108491 (CDDF Final Report No. 93-10), MSFC, May 1995 - full title to be taken from the downloaded PDF"
+  },
+  {
+   "id": "nasa_cr1974",
+   "role": "open",
+   "sha256_16": "1032d4b5a08704d5",
+   "chunks": 34,
+   "license": "US Government-sponsored report, public",
+   "source": "Meacher J., Chen H.M. Design and Fabrication of Prototype System for Early Warning of Impending Bearing Failure. MTI for NASA MSFC, NAS8-25706, 1974"
+  },
+  {
+   "id": "nasa_cr144114",
+   "role": "open",
+   "sha256_16": "394eb2aabe06d09a",
+   "chunks": 18,
+   "license": "Work of the US Gov., public use permitted",
+   "source": "Wilson D.S., Frarey J.L. Investigations of a Bearing Fault Detector for Railroad Bearings. NASA CR-144114, 1975"
+  },
+  {
+   "id": "nasa_tb1972",
+   "role": "open",
+   "sha256_16": "939ae50c4769c75e",
+   "chunks": 3,
+   "license": "US Government work",
+   "source": "Burchill R.F., Frarey J.L. New Detection Method for Rolling Element and Bearing Defects. NASA Tech Brief B72-10689, 1972"
+  },
+  {
+   "id": "bechhoefer2009",
+   "role": "open",
+   "sha256_16": "607cdd6fccd85677",
+   "chunks": 9,
+   "license": "CC-BY-3.0-US",
+   "source": "Bechhoefer E., Menon P. Bearing Envelope Analysis Window Selection. Annual Conference of the PHM Society, 2009"
+  },
+  {
+   "id": "klein2011",
+   "role": "open",
+   "sha256_16": "40261404299493f2",
+   "chunks": 18,
+   "license": "CC-BY-3.0-US",
+   "source": "Klein R., Rudyk E., Masad E., Issacharoff M. Model Based Approach for Identification of Gears and Bearings Failure Modes. International Journal of Prognostics and Health Management, 2011"
+  },
+  {
+   "id": "gelman2013",
+   "role": "open",
+   "sha256_16": "5e5529dbfc946c6a",
+   "chunks": 11,
+   "license": "CC-BY-3.0-US",
+   "source": "Gelman L., Patel T.H., Murray B., Thomson A. Rolling Bearing Diagnosis Based on the Higher Order Spectra. International Journal of Prognostics and Health Management, 2013"
+  },
+  {
+   "id": "peeters2016",
+   "role": "open",
+   "sha256_16": "25c4b1124c52cea0",
+   "chunks": 19,
+   "license": "CC-BY-3.0-US",
+   "source": "Peeters C., Guillaume P., Helsen J. Vibration-based bearing fault detection on experimental wind turbine gearbox data. PHM Society European Conference 3(1), 2016"
+  },
+  {
+   "id": "doe_pumps",
+   "role": "irrelevant",
+   "sha256_16": "ef45a45466cb60d0",
+   "chunks": 151,
+   "license": "US Government work",
+   "source": "US DOE / NREL. Improving Pumping System Performance: A Sourcebook for Industry, 2nd ed. DOE/GO-102006-2079, 2006"
+  },
+  {
+   "id": "doe_pump_tip3",
+   "role": "irrelevant",
+   "sha256_16": "673a58597d8ca969",
+   "chunks": 5,
+   "license": "US Government work",
+   "source": "US DOE. Select an Energy-Efficient Centrifugal Pump. Pumping Systems Tip Sheet #3, DOE/GO-102005-2157, 2005"
+  }
+ ],
+ "leakage_dropped": [],
+ "junk_dropped": [
+  {
+   "chunk_id": "nasa_tm108491#000",
+   "reason": "table of contents",
+   "head": "NASA Technical Memorandum 108491 Bearing Defect Signature Analysis Using Advance"
+  },
+  {
+   "chunk_id": "nasa_tm108491#001",
+   "reason": "table of contents",
+   "head": "bearing with rolling element defect ............................................"
+  },
+  {
+   "chunk_id": "nasa_tm108491#002",
+   "reason": "table of contents",
+   "head": "for roller beating with inner race defect ......................................"
+  },
+  {
+   "chunk_id": "nasa_tm108491#003",
+   "reason": "table of contents",
+   "head": "inner race defect .............................................................."
+  },
+  {
+   "chunk_id": "nasa_tm108491#004",
+   "reason": "table of contents",
+   "head": "set at rolling element spin frequency ........................................ H"
+  },
+  {
+   "chunk_id": "nasa_tm108491#030",
+   "reason": "reference list",
+   "head": "this, AE-based envelope detection offers an attractive alternate diagnostic solu"
+  },
+  {
+   "chunk_id": "bechhoefer2009#009",
+   "reason": "reference list",
+   "head": "Innovation Project: 07-B-6-59-S2.1 (Bechhoefer, 2007) Bechhoefer, E., “Data Anal"
+  },
+  {
+   "chunk_id": "gelman2013#011",
+   "reason": "reference list",
+   "head": "feature. By using laboratory experiment al data for three kinds of bearing defec"
+  },
+  {
+   "chunk_id": "gelman2013#012",
+   "reason": "reference list",
+   "head": "Antoni, J. (2006). The spectral kurtosis: A useful tool for characterizing non -"
+  },
+  {
+   "chunk_id": "peeters2016#018",
+   "reason": "reference list",
+   "head": "R. (2004a). Unsupervised noise cancellation for vibration signals: part i evalua"
+  },
+  {
+   "chunk_id": "peeters2016#019",
+   "reason": "reference list",
+   "head": "united with Acustica, 87(3), Martin, R. (1994). Spectral subtraction based on mi"
+  }
+ ],
+ "corruption_edits": 300,
+ "edits_sample": [
+  {
+   "chunk_id": "nasa_tm108491#008",
+   "from": "outer",
+   "to": "inner"
+  },
+  {
+   "chunk_id": "nasa_tm108491#008",
+   "from": "outer",
+   "to": "inner"
+  },
+  {
+   "chunk_id": "nasa_tm108491#008",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#010",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#010",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#012",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#014",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#014",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#014",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#015",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#015",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#015",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#016",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#016",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#017",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#017",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#017",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#018",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#018",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#018",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#019",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#019",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#019",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#020",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#020",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#020",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#021",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#021",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#021",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#022",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#022",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#022",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#023",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#023",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#023",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#024",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#024",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#024",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#025",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#025",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_tm108491#025",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#001",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#001",
+   "from": "outer",
+   "to": "inner"
+  },
+  {
+   "chunk_id": "nasa_cr1974#001",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#002",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#002",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#002",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#004",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#005",
+   "from": "inner",
+   "to": "outer"
+  },
+  {
+   "chunk_id": "nasa_cr1974#005",
+   "from": "outer",
+   "to": "inner"
+  }
+ ],
+ "open_chunks": 139,
+ "corrupted_chunks": 139,
+ "irrelevant_chunks": 156
+}

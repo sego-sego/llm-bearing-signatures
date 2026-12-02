@@ -1,0 +1,1 @@
+{"FTF": "fr * (n - 1) / (2 * D) * cos(alpha)", "BPFO": "fr * (1 - d / D * cos(alpha))", "BPFI": "fr * (1 + d / D * cos(alpha))", "BSF": "fr * (n + 1) / (2 * D) * cos(alpha)"}

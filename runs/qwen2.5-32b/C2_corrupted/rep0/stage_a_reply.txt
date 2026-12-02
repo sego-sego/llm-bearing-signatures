@@ -1,0 +1,62 @@
+{
+  "preprocessing": [
+    {
+      "step": "Demodulate the signal using a high-frequency carrier near the accelerometer resonance.",
+      "purpose": "To extract the bearing fault signal from the high-frequency carrier, amplifying the fault signal.",
+      "sources": ["bechhoefer2009#003", "bechhoefer2009#002"]
+    },
+    {
+      "step": "Apply a band-pass filter to isolate the bearing characteristic frequencies.",
+      "purpose": "To reduce noise and isolate the frequency band of interest for bearing faults.",
+      "sources": ["gelman2013#003", "peeters2016#007"]
+    },
+    {
+      "step": "Calculate the envelope spectrum using the Hilbert transform.",
+      "purpose": "To identify the envelope of the modulated signal, which contains the bearing fault frequencies.",
+      "sources": ["bechhoefer2009#002", "klein2011#003"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr, FTF",
+      "condition": "Amplitude significantly higher than healthy baseline (at least 12x increase)",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "nasa_cr1974#005", "nasa_cr1974#032"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude significantly higher than healthy baseline (at least 12x increase)",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced by FTF",
+      "condition": "Amplitude significantly higher than healthy baseline (at least 12x increase)",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "klein2011#003"]
+    }
+  ],
+  "caveats": [
+    "Inner race faults may be masked by high-energy harmonic signals from shafts or gears, making them harder to detect.",
+    "Rolling element faults may have amplitude modulations that can complicate detection.",
+    "The detection threshold for small faults may be very low, requiring highly sensitive detection methods."
+  ]
+}

@@ -1,0 +1,4 @@
+{
+ "contract_ok": false,
+ "static_error": "SyntaxError: closing parenthesis ')' does not match opening parenthesis '[' (<unknown>, line 26)"
+}

@@ -1,0 +1,95 @@
+{
+ "preprocessing": [
+  {
+   "step": "Resample signal to constant angular increments",
+   "purpose": "Account for speed variations and align features to shaft rotation.",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Bandpass filter signal",
+   "purpose": "Reduce noise and focus on bearing frequencies.",
+   "sources": [
+    "peeters2016#003",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Demodulate signal using Hilbert transform",
+   "purpose": "Extract envelope for better fault detection.",
+   "sources": [
+    "nasa_tm108491#009",
+    "gelman2013#002"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFO (1x, 2x, 3x) with sidebands spaced by shaft rotation frequency (fr).",
+   "modulation": "fr",
+   "condition": "Amplitude of BPFO harmonics is 3x higher than the baseline.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": [
+    "nasa_tm108491#015",
+    "klein2011#004",
+    "bechhoefer2009#002"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFI (1x, 2x, 3x) with sidebands spaced by shaft rotation frequency (fr).",
+   "modulation": "fr",
+   "condition": "Amplitude of BPFI harmonics is 3x higher than the baseline.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": [
+    "nasa_tm108491#015",
+    "klein2011#004",
+    "bechhoefer2009#002"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BSF (1x, 2x, 3x) modulated by FTF.",
+   "modulation": "FTF",
+   "condition": "Amplitude of BSF harmonics is 2x higher than the baseline.",
+   "tolerance": "+- 2%",
+   "confidence": 0.7,
+   "sources": [
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "none",
+   "domain": "spectrum",
+   "evidence": "Increased kurtosis in the frequency band around BPFO.",
+   "modulation": "none",
+   "condition": "Kurtosis value is 1.5x higher than the baseline.",
+   "tolerance": "none",
+   "confidence": 0.6,
+   "sources": [
+    "peeters2016#003"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be difficult if the shaft speed is not precisely known, due to the close proximity of BPFO and BPFI.",
+  "Rolling element faults may produce weaker signals, requiring higher sensitivity and longer data acquisition times.",
+  "The presence of strong harmonics from other machine components (gears, shafts) can mask bearing fault frequencies, requiring careful filtering and demodulation techniques."
+ ]
+}

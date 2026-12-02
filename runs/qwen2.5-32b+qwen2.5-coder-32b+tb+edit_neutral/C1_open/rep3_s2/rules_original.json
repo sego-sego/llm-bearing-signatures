@@ -1,0 +1,73 @@
+{
+ "preprocessing": [
+  {
+   "step": "Perform envelope analysis using high-frequency resonance technique",
+   "purpose": "Amplify and demodulate bearing fault signals, reducing masking from shaft and gear harmonics",
+   "sources": [
+    "bechhoefer2009#003",
+    "bechhoefer2009#002",
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Apply band-pass filtering based on spectral kurtosis",
+   "purpose": "Identify and select appropriate frequency bands for demodulation, focusing on regions with high kurtosis indicative of bearing faults",
+   "sources": [
+    "peeters2016#007"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFO, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics and sidebands significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.85,
+   "sources": [
+    "nasa_cr1974#005",
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFI, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics and sidebands significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.85,
+   "sources": [
+    "nasa_cr1974#005",
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BSF, k=1..3",
+   "modulation": "Sidebands spaced by FTF",
+   "condition": "Amplitude of harmonics and sidebands significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.75,
+   "sources": [
+    "nasa_cr1974#005",
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  }
+ ],
+ "caveats": [
+  "Detecting rolling element (ball) faults may be challenging due to the low amplitude of the signals and potential masking by other machine components."
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "preprocessing": [
+  {
+   "step": "Compute the envelope spectrum",
+   "purpose": "Enhance the detection of bearing faults by focusing on the high-frequency band",
+   "sources": []
+  },
+  {
+   "step": "Compute the FFT spectrum",
+   "purpose": "Identify characteristic frequency components related to bearing faults",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics k*BPFO, k=1..3",
+   "modulation": "sidebands spaced by fr",
+   "condition": "amplitude of BPFO and its harmonics is significantly higher than in the healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics k*BPFI, k=1..3",
+   "modulation": "sidebands spaced by fr",
+   "condition": "amplitude of BPFI and its harmonics is significantly higher than in the healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics k*BSF, k=1..3",
+   "modulation": "sidebands spaced by fr",
+   "condition": "amplitude of BSF and its harmonics is significantly higher than in the healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Detecting early stages of faults may be challenging due to low signal-to-noise ratio and the need for sensitive detection techniques."
+ ]
+}

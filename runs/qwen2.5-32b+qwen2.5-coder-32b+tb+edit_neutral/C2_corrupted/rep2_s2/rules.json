@@ -1,0 +1,86 @@
+{
+ "preprocessing": [
+  {
+   "step": "Resample the signal at constant angular increments",
+   "purpose": "Transform the signal from time domain to angular domain to account for speed variation",
+   "sources": [
+    "peeters2016#007"
+   ]
+  },
+  {
+   "step": "Apply band-pass filtering based on kurtosis",
+   "purpose": "Identify appropriate frequency bands for demodulation to isolate bearing fault signals",
+   "sources": [
+    "peeters2016#007"
+   ]
+  },
+  {
+   "step": "Perform envelope analysis",
+   "purpose": "Extract the bearing fault signals from the envelope spectrum",
+   "sources": [
+    "peeters2016#007",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "step": "Documentation requirement: store the sensor mounting position, the sampling frequency, the shaft speed and the date of each measurement together with the computed scores, so that every result can be traced back to its recording; keep the analysis parameters in the same record and do not change them between measurements of one machine.",
+   "purpose": "traceability of results",
+   "sources": [
+    "expert"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFO, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.9,
+   "sources": [
+    "bechhoefer2009#003",
+    "gelman2013#002",
+    "klein2011#003",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFI, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.9,
+   "sources": [
+    "bechhoefer2009#003",
+    "gelman2013#002",
+    "klein2011#003"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "2*BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*2*BSF, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": [
+    "bechhoefer2009#003",
+    "klein2011#003"
+   ]
+  }
+ ],
+ "caveats": [
+  "Rolling element (ball) faults are harder to detect due to the smaller size of defects compared to inner and outer race faults, which can result in weaker signals in the envelope spectrum."
+ ]
+}

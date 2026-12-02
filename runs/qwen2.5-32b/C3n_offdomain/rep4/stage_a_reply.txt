@@ -1,0 +1,56 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute the envelope spectrum",
+      "purpose": "To highlight the impact of rolling element bearing faults on the signal",
+      "sources": []
+    },
+    {
+      "step": "Compute the cepstrum",
+      "purpose": "To detect periodic modulations in the signal",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Expected sidebands spaced at multiples of fr",
+      "condition": "Amplitudes of BPFO and its harmonics are significantly higher than in the healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Expected sidebands spaced at multiples of fr",
+      "condition": "Amplitudes of BPFI and its harmonics are significantly higher than in the healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "cepstrum",
+      "evidence": "Line at BSF",
+      "modulation": "Expected sidebands spaced at multiples of fr",
+      "condition": "Amplitude of BSF and its sidebands is significantly higher than in the healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.7,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detecting inner race faults can be challenging due to the complex interaction between the cage frequency and the inner race fault frequency",
+    "Ball fault detection may be obscured by the presence of cage frequency and its harmonics"
+  ]
+}

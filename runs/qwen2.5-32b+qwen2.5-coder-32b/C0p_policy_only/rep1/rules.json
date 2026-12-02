@@ -1,0 +1,61 @@
+{
+ "preprocessing": [
+  {
+   "step": "Perform bandpass filtering around the base frequencies",
+   "purpose": "To isolate the frequency bands of interest for each fault type",
+   "sources": []
+  },
+  {
+   "step": "Compute the envelope spectrum",
+   "purpose": "To detect modulations caused by bearing faults",
+   "sources": []
+  },
+  {
+   "step": "Compute the power spectrum",
+   "purpose": "To analyze the amplitude of frequency components",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "BPFO and its harmonics",
+   "modulation": "Sidebands spaced at fr",
+   "condition": "Amplitude of BPFO and harmonics significantly higher than in healthy baseline",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "BPFI and its harmonics",
+   "modulation": "Sidebands spaced at fr",
+   "condition": "Amplitude of BPFI and harmonics significantly higher than in healthy baseline",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "BSF and its harmonics",
+   "modulation": "Sidebands spaced at FTF",
+   "condition": "Amplitude of BSF and harmonics significantly higher than in healthy baseline",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Detecting inner race faults can be challenging due to the higher frequency and lower amplitude of the BPFI compared to BPFO.",
+  "Cage faults (FTF) may overlap with ball spin faults (BSF) and require careful distinction."
+ ]
+}

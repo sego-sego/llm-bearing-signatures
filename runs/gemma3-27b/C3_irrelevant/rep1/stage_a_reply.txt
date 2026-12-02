@@ -1,0 +1,84 @@
+```json
+{
+  "preprocessing": [
+    {"step": "Filter accelerometer data with a high-pass filter", "purpose": "Remove DC offset and low-frequency noise", "sources": []},
+    {"step": "Compute the RMS value of the accelerometer signal over 1-second windows", "purpose": "Provide a general indication of vibration level", "sources": []},
+    {"step": "Compute the envelope spectrum of the accelerometer signal", "purpose": "Highlight fault-related frequencies that may be modulated by shaft speed", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BPFO (1x, 2x, 3x) and their sidebands modulated by shaft rotation frequency (fr)",
+      "modulation": "fr",
+      "condition": "Amplitude of BPFO harmonics > 2x baseline RMS amplitude",
+      "tolerance": "+- 2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BPFI (1x, 2x, 3x) and their sidebands modulated by shaft rotation frequency (fr)",
+      "modulation": "fr",
+      "condition": "Amplitude of BPFI harmonics > 2x baseline RMS amplitude",
+      "tolerance": "+- 2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BSF (1x, 2x, 3x, 4x) and their sidebands modulated by shaft rotation frequency (fr)",
+      "modulation": "fr",
+      "condition": "Amplitude of BSF harmonics > 2x baseline RMS amplitude",
+      "tolerance": "+- 2%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "spectrum",
+      "evidence": "Increased energy in the frequency range around BPFO and its harmonics",
+      "modulation": "none",
+      "condition": "Energy in BPFO frequency band > 1.5x baseline energy",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    },
+    {
+      "id": "R5",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "spectrum",
+      "evidence": "Increased energy in the frequency range around BPFI and its harmonics",
+      "modulation": "none",
+      "condition": "Energy in BPFI frequency band > 1.5x baseline energy",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    },
+    {
+      "id": "R6",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "spectrum",
+      "evidence": "Increased energy in the frequency range around BSF and its harmonics",
+      "modulation": "none",
+      "condition": "Energy in BSF frequency band > 1.5x baseline energy",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    }
+  ],
+  "caveats": ["Distinguishing between OR and IR faults can be difficult, especially at high speeds. The relative amplitudes of the harmonics and sidebands are crucial.  Ball faults can be masked by other vibration sources. The presence of shaft imbalances or misalignments can make fault detection more challenging."]
+}
+```

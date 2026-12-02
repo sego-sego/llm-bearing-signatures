@@ -1,0 +1,97 @@
+{
+ "preprocessing": [
+  {
+   "step": "Filter the accelerometer signal with a bandpass filter.",
+   "purpose": "Reduce noise and focus on relevant frequency ranges.",
+   "sources": [
+    "bechhoefer2009#002",
+    "peeters2016#003"
+   ]
+  },
+  {
+   "step": "Demodulate the filtered signal using envelope detection.",
+   "purpose": "Extract the amplitude modulation caused by bearing defects.",
+   "sources": [
+    "nasa_tm108491#009",
+    "gelman2013#002",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "step": "Compute the power spectrum of the envelope signal.",
+   "purpose": "Visualize the modulated frequencies and identify fault indicators.",
+   "sources": [
+    "nasa_tm108491#009",
+    "gelman2013#002"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at BPFO and its harmonics (1x, 2x, 3x BPFO).",
+   "modulation": "Sidebands spaced by fr around BPFO harmonics.",
+   "condition": "Amplitude of 1x BPFO is at least 3x the median amplitude of the baseline spectrum in the same frequency range.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": [
+    "gelman2013#002",
+    "klein2011#004",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at BPFI and its harmonics (1x, 2x, 3x BPFI).",
+   "modulation": "Sidebands spaced by fr around BPFI harmonics.",
+   "condition": "Amplitude of 1x BPFI is at least 3x the median amplitude of the baseline spectrum in the same frequency range.",
+   "tolerance": "+- 2%",
+   "confidence": 0.7,
+   "sources": [
+    "gelman2013#002",
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at BSF and its harmonics (1x, 2x, 3x BSF).",
+   "modulation": "Sidebands spaced by FTF around BSF harmonics.",
+   "condition": "Amplitude of 1x BSF is at least 3x the median amplitude of the baseline spectrum in the same frequency range.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": [
+    "klein2011#004",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "spectrum",
+   "evidence": "Presence of sidebands around fr at frequencies equal to k*fr +/- BPFO where k is an integer.",
+   "modulation": "fr",
+   "condition": "The amplitude of the sidebands is at least 2x the standard deviation of the baseline spectrum.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": [
+    "nasa_tm108491#015"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between IR and OR faults can be challenging if shaft speed is not constant or if there is significant harmonic interference at the BPFO and BPFI frequencies.",
+  "Ball faults can be difficult to detect as the BSF is often lower in amplitude than BPFO or BPFI.",
+  "The effectiveness of envelope detection relies on the presence of high-frequency resonances which may not always be optimal.",
+  "The provided excerpts mention that higher bearing modes exist, but do not offer a systematic way to select them; this requires further experimentation."
+ ]
+}

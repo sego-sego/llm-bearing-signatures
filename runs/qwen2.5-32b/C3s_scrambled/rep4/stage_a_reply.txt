@@ -1,0 +1,56 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute envelope spectrum",
+      "purpose": "To detect high-frequency impulses that indicate localized bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute frequency spectrum",
+      "purpose": "To analyze the presence of specific frequency components indicative of bearing faults",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BPFO, k*BPFO, k=1..3",
+      "modulation": "Sidebands at BPFO ± k*fr, k=1,2",
+      "condition": "Amplitude of BPFO and its harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BPFI, k*BPFI, k=1..3",
+      "modulation": "Sidebands at BPFI ± k*fr, k=1,2",
+      "condition": "Amplitude of BPFI and its harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics of BSF, k*BSF, k=1..3",
+      "modulation": "Sidebands at BSF ± k*fr, k=1,2",
+      "condition": "Amplitude of BSF and its harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.75,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detecting the inner race fault (IR) can be challenging due to the complex interaction with the cage frequency (FTF) and other bearing components.",
+    "Rolling element (B) faults may have overlapping frequencies with other fault types, making precise differentiation difficult without additional information."
+  ]
+}

@@ -1,0 +1,112 @@
+{
+ "preprocessing": [
+  {
+   "step": "Resample signal to constant angular increments",
+   "purpose": "Compensate for speed variations and align features to shaft rotation",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Demodulate high-frequency resonance",
+   "purpose": "Recover bearing fault signals masked by lower frequencies",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "step": "Compute envelope spectrum",
+   "purpose": "Visualize modulated signals and identify characteristic frequencies",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009",
+    "gelman2013#002"
+   ]
+  },
+  {
+   "step": "Constraint on the demodulation band: its width must be at least three times the highest envelope frequency that the rules analyse, i.e. at least 3*(3*max(BPFO, BPFI, 2*BSF) + fr) Hz; never select or use a narrower band, also not when it is chosen by spectral kurtosis. The envelope of a band of width W contains modulation frequencies up to about W/2 only, so a narrow band removes the fault modulation.",
+   "purpose": "keep the fault harmonics and sidebands in the demodulated signal",
+   "sources": [
+    "expert"
+   ]
+  },
+  {
+   "step": "Constraint on the decision conditions: each condition describes evidence, not a threshold. Every fault score must increase continuously with the strength of the evidence, for example a line-to-background ratio or its logarithm; do not compare the evidence with a fixed number, do not set a score to zero below a threshold, and do not count how many conditions are met. The decision threshold is applied afterwards, by comparison with healthy machines.",
+   "purpose": "keep the fault scores continuous so that they can be compared with healthy machines",
+   "sources": [
+    "expert"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BPFO and its harmonics (up to 5th)",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr)",
+   "condition": "Amplitude of BPFO harmonic exceeding 3x baseline RMS amplitude of the envelope spectrum",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": [
+    "gelman2013#002",
+    "klein2011#004",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BPFI and its harmonics (up to 5th)",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr)",
+   "condition": "Amplitude of BPFI harmonic exceeding 3x baseline RMS amplitude of the envelope spectrum",
+   "tolerance": "+- 2%",
+   "confidence": 0.75,
+   "sources": [
+    "gelman2013#002",
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of peaks at BSF and its harmonics (up to 4th). Potential amplitude modulation by FTF.",
+   "modulation": "Sidebands spaced by FTF",
+   "condition": "Amplitude of BSF harmonic exceeding 2.5x baseline RMS amplitude of the envelope spectrum",
+   "tolerance": "+- 2%",
+   "confidence": 0.65,
+   "sources": [
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "none",
+   "domain": "spectrum",
+   "evidence": "Presence of sidebands around harmonics of the shaft frequency (fr) spaced by BPFO",
+   "modulation": "BPFO",
+   "condition": "Sideband amplitudes exceeding 2x baseline noise floor",
+   "tolerance": "+- 2%",
+   "confidence": 0.7,
+   "sources": [
+    "nasa_tm108491#015"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between outer and inner race faults can be challenging when the shaft speed is not constant.",
+  "Rolling element faults can be difficult to detect due to lower impact energies and potential masking by other vibrations.",
+  "The effectiveness of envelope analysis depends on the presence of a suitable high-frequency resonance.",
+  "The excerpts suggest the importance of demodulation techniques, but do not provide a single definitive method.",
+  "Amplitude thresholds are relative to a healthy baseline, which requires accurate baseline data collection.",
+  "The excerpts sometimes contradict each other, particularly regarding the amplitude of fault signals."
+ ]
+}

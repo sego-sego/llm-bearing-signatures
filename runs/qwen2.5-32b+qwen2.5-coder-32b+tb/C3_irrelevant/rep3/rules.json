@@ -1,0 +1,55 @@
+{
+ "preprocessing": [
+  {
+   "step": "Compute the envelope spectrum",
+   "purpose": "To highlight the high-frequency components related to bearing faults",
+   "sources": []
+  },
+  {
+   "step": "Compute the power spectrum",
+   "purpose": "To analyze the frequency components of the vibration signal",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFO, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFI, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BSF, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is significantly higher than in healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Detecting faults in the early stages can be difficult due to low amplitude of fault-related signals compared to background noise."
+ ]
+}

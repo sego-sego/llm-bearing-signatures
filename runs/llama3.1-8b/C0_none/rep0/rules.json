@@ -1,0 +1,120 @@
+{
+ "preprocessing": [
+  {
+   "step": "Filtering",
+   "purpose": "Remove noise",
+   "sources": []
+  },
+  {
+   "step": "Resampling",
+   "purpose": "Match sampling rate to healthy records",
+   "sources": []
+  },
+  {
+   "step": "Normalization",
+   "purpose": "Scale to healthy baseline",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "spectrum",
+   "evidence": "1*BPFO, 1*BPFO + fr",
+   "modulation": "fr",
+   "condition": "peak amplitude > 1.2 * healthy_peak",
+   "tolerance": "+/- 5%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "spectrum",
+   "evidence": "1*BPFI, 1*BPFI + fr",
+   "modulation": "fr",
+   "condition": "peak amplitude > 1.2 * healthy_peak",
+   "tolerance": "+/- 5%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "spectrum",
+   "evidence": "1*BSF, 2*BSF, 3*BSF",
+   "modulation": "none",
+   "condition": "mean envelope spectrum > 1.1 * healthy_mean",
+   "tolerance": "+/- 10%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R4",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "cepstrum",
+   "evidence": "1*BSF, 2*BSF, 3*BSF",
+   "modulation": "none",
+   "condition": "peak cepstrum > 1.2 * healthy_peak",
+   "tolerance": "+/- 5%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R5",
+   "fault": "B",
+   "base_frequency": "none",
+   "domain": "time",
+   "evidence": "kurtosis > 1.1 * healthy_kurtosis",
+   "modulation": "none",
+   "condition": "kurtosis > 1.1 * healthy_kurtosis",
+   "tolerance": "+/- 10%",
+   "confidence": 0.6,
+   "sources": []
+  },
+  {
+   "id": "R6",
+   "fault": "OR",
+   "base_frequency": "FTF",
+   "domain": "spectrum",
+   "evidence": "1*FTF",
+   "modulation": "none",
+   "condition": "peak amplitude > 1.2 * healthy_peak",
+   "tolerance": "+/- 5%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R7",
+   "fault": "IR",
+   "base_frequency": "FTF",
+   "domain": "spectrum",
+   "evidence": "1*FTF",
+   "modulation": "none",
+   "condition": "peak amplitude > 1.2 * healthy_peak",
+   "tolerance": "+/- 5%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R8",
+   "fault": "B",
+   "base_frequency": "2*BSF",
+   "domain": "spectrum",
+   "evidence": "1*2*BSF",
+   "modulation": "none",
+   "condition": "peak amplitude > 1.2 * healthy_peak",
+   "tolerance": "+/- 5%",
+   "confidence": 0.8,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Inner race faults can be difficult to detect due to similarity with outer race faults"
+ ]
+}

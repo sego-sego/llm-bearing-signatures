@@ -1,0 +1,62 @@
+{
+ "preprocessing": [
+  {
+   "step": "Filter out non-vibration-related noise",
+   "purpose": "To isolate vibration signals from other noise sources",
+   "sources": []
+  },
+  {
+   "step": "Apply envelope demodulation",
+   "purpose": "To enhance the detection of fault-related features in the spectrum",
+   "sources": []
+  },
+  {
+   "step": "Compute the spectrum of the demodulated signal",
+   "purpose": "To identify characteristic frequency lines and harmonics",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFO (k*BPFO, k=1..3)",
+   "modulation": "Sidebands spaced by 1*fr",
+   "condition": "Amplitude of harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFI (k*BPFI, k=1..3)",
+   "modulation": "Sidebands spaced by 1*fr",
+   "condition": "Amplitude of harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BSF (k*BSF, k=1..3)",
+   "modulation": "Sidebands spaced by 1*fr",
+   "condition": "Amplitude of harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Outer race faults (OR) may be harder to detect if the bearing is heavily loaded, as the outer race fault frequency can be masked by high background noise.",
+  "Inner race faults (IR) can be difficult to distinguish from the cage fault frequency (FTF), especially if the cage is also failing.",
+  "Ball (B) fault detection may be challenging in scenarios with low signal-to-noise ratios, as the ball spin frequency can be obscured by other vibration sources."
+ ]
+}

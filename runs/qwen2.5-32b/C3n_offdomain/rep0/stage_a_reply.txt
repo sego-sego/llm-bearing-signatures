@@ -1,0 +1,57 @@
+{
+  "preprocessing": [
+    {
+      "step": "Filter signal to remove noise and irrelevant frequencies",
+      "purpose": "Enhance the signal-to-noise ratio for more accurate fault detection",
+      "sources": []
+    },
+    {
+      "step": "Compute the envelope spectrum",
+      "purpose": "Identify fault-related frequencies that are often obscured in the time domain or regular spectrum",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFO and its harmonics significantly higher than baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFI and its harmonics significantly higher than baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BSF and its harmonics significantly higher than baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "The provided document excerpts do not provide specific diagnostic rules or frequencies for bearing faults. The rules are based on general knowledge and assumptions.",
+    "Detection of faults may be challenging if the faults are in the early stages and the fault-related frequencies are not significantly higher than the baseline.",
+    "Interference from other machine components or environmental factors may affect the accuracy of fault detection."
+  ]
+}

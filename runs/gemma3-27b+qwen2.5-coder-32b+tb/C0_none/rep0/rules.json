@@ -1,0 +1,101 @@
+{
+ "preprocessing": [
+  {
+   "step": "Filter signal",
+   "purpose": "Remove high-frequency noise",
+   "sources": []
+  },
+  {
+   "step": "Compute envelope spectrum",
+   "purpose": "Highlight modulated signals",
+   "sources": []
+  },
+  {
+   "step": "Compute FFT spectrum",
+   "purpose": "Identify dominant frequencies",
+   "sources": []
+  },
+  {
+   "step": "Compute cepstrum",
+   "purpose": "Detect periodicity in the spectrum",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "1x BPFO and its harmonics (2x, 3x BPFO)",
+   "modulation": "none",
+   "condition": "Amplitude of 1x BPFO is at least 3x the average amplitude of the baseline envelope spectrum in the range [0.8*BPFO, 1.2*BPFO]",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "spectrum",
+   "evidence": "Sidebands at fr +/- k*BPFO, k=1,2",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands is at least 2x the average amplitude of the baseline spectrum in the corresponding frequency range.",
+   "tolerance": "+-2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "1x BPFI and its harmonics (2x, 3x BPFI)",
+   "modulation": "none",
+   "condition": "Amplitude of 1x BPFI is at least 3x the average amplitude of the baseline envelope spectrum in the range [0.8*BPFI, 1.2*BPFI]",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R4",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "spectrum",
+   "evidence": "Sidebands at fr +/- k*BPFI, k=1,2",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands is at least 2x the average amplitude of the baseline spectrum in the corresponding frequency range.",
+   "tolerance": "+-2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R5",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "1x BSF and its harmonics (2x, 3x BSF)",
+   "modulation": "none",
+   "condition": "Amplitude of 1x BSF is at least 3x the average amplitude of the baseline envelope spectrum in the range [0.8*BSF, 1.2*BSF]",
+   "tolerance": "+-2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R6",
+   "fault": "B",
+   "base_frequency": "2*BSF",
+   "domain": "spectrum",
+   "evidence": "Component at 2*BSF",
+   "modulation": "none",
+   "condition": "Amplitude of 2*BSF is at least 2x the average amplitude of the baseline spectrum in the range [0.8*(2*BSF), 1.2*(2*BSF)]",
+   "tolerance": "+-2%",
+   "confidence": 0.6,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be difficult if shaft speed is low, leading to overlapping sideband frequencies. Ball faults can be masked by other vibrations, especially at higher speeds. The accuracy of the rules depends on the quality of the baseline data."
+ ]
+}

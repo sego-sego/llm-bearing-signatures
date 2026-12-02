@@ -1,0 +1,43 @@
+{
+ "schema_ok": true,
+ "problems": [],
+ "n_rules": 4,
+ "faults_covered": [
+  "B",
+  "IR",
+  "OR"
+ ],
+ "mapping": {
+  "by_fault": {
+   "OR": [
+    "BPFO",
+    "none"
+   ],
+   "IR": [
+    "BPFI"
+   ],
+   "B": [
+    "BSF"
+   ]
+  },
+  "mapping_correct": true,
+  "race_swapped": false,
+  "n_wrong": 0
+ },
+ "mapping_correct": true,
+ "race_swapped": false,
+ "frac_rules_cited": 1.0,
+ "n_citations": 18,
+ "frac_citations_valid": 0.889,
+ "domains": [
+  "envelope_spectrum",
+  "spectrum"
+ ],
+ "mentions": {
+  "envelope": true,
+  "sideband": true,
+  "slip": false,
+  "cepstr": false,
+  "kurtos": true
+ }
+}

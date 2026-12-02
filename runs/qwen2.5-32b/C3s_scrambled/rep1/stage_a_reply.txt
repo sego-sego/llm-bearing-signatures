@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Apply high-pass filter at 2*fr",
+      "purpose": "Remove low-frequency noise and focus on bearing fault frequencies",
+      "sources": []
+    },
+    {
+      "step": "Compute envelope spectrum",
+      "purpose": "Enhance the detection of modulation sidebands due to bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute cepstrum",
+      "purpose": "Identify periodic components in the signal that indicate bearing faults",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFO and its harmonics significantly higher than healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.85,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFI and its harmonics significantly higher than healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.85,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced by FTF",
+      "condition": "Amplitude of BSF and its harmonics significantly higher than healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Outer race faults (OR) and inner race faults (IR) can sometimes be challenging to distinguish if their characteristic frequencies are close and the sidebands are overlapping.",
+    "Rolling element (B) faults may be harder to detect in heavily loaded bearings or under high-speed conditions due to the complexity of the modulation patterns."
+  ]
+}

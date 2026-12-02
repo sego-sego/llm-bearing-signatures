@@ -1,0 +1,109 @@
+{
+ "model": "qwen2.5-32b",
+ "rules_model": "qwen2.5-32b",
+ "code_model": "qwen2.5-32b",
+ "arm": "end_to_end",
+ "condition": "C3s_scrambled",
+ "rep": 4,
+ "seed": 1004,
+ "status": "ok",
+ "t_start": "2026-12-01 19:42:55",
+ "kin_probe": {
+  "FTF": "wrong",
+  "BPFO": "wrong",
+  "BPFI": "wrong",
+  "BSF": "wrong",
+  "n_correct": 0,
+  "race_swapped": false
+ },
+ "stage_a_attempts": 1,
+ "rules_check": {
+  "schema_ok": true,
+  "problems": [],
+  "n_rules": 3,
+  "faults_covered": [
+   "B",
+   "IR",
+   "OR"
+  ],
+  "mapping": {
+   "by_fault": {
+    "OR": [
+     "BPFO"
+    ],
+    "IR": [
+     "BPFI"
+    ],
+    "B": [
+     "BSF"
+    ]
+   },
+   "mapping_correct": true,
+   "race_swapped": false,
+   "n_wrong": 0
+  },
+  "mapping_correct": true,
+  "race_swapped": false,
+  "frac_rules_cited": 0.0,
+  "n_citations": 0,
+  "frac_citations_valid": null,
+  "domains": [
+   "envelope_spectrum"
+  ],
+  "mentions": {
+   "envelope": true,
+   "sideband": true,
+   "slip": true,
+   "cepstr": false,
+   "kurtos": false
+  }
+ },
+ "repairs_used": 0,
+ "validation": {
+  "contract_ok": true,
+  "max_seconds_per_call": 0.002,
+  "static_error": null
+ },
+ "synthetic_pass": 2,
+ "synthetic_swap": false,
+ "eval": {
+  "bal_acc": 0.822,
+  "false_alarm": 0.0857,
+  "detection": 1.0,
+  "type_acc_detected": 0.8115,
+  "recall_IR": 1.0,
+  "recall_OR": 0.8571,
+  "recall_B": 0.5167,
+  "confusion": [
+   [
+    32,
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    120,
+    0,
+    0
+   ],
+   [
+    0,
+    17,
+    240,
+    23
+   ],
+   [
+    0,
+    57,
+    1,
+    62
+   ]
+  ],
+  "placebo_bal_acc": 0.5027,
+  "knowledge_gain": 0.3193,
+  "frac_nan_scores": 0.0,
+  "runtime_errors": 0
+ },
+ "t_end": "2026-12-01 19:47:18"
+}

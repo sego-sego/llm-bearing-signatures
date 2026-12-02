@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Resample the raw data according to the shaft rotation frequency",
+      "purpose": "To account for speed variations and transform the signal into the angular domain",
+      "sources": ["peeters2016#007", "peeters2016#001"]
+    },
+    {
+      "step": "Apply envelope analysis using high-frequency resonance",
+      "purpose": "To demodulate the high-frequency carrier signal and extract the bearing fault frequencies",
+      "sources": ["bechhoefer2009#003", "bechhoefer2009#002", "gelman2013#002"]
+    },
+    {
+      "step": "Use bispectral analysis to identify nonlinear phase couplings",
+      "purpose": "To detect complex modulation sideband structures related to bearing faults",
+      "sources": ["nasa_tm108491#015", "gelman2013#003"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BPFO, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of BPFO and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "gelman2013#002"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BPFI, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of BPFI and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.85,
+      "sources": ["bechhoefer2009#003", "gelman2013#002"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BSF, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of BSF and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": ["bechhoefer2009#003", "gelman2013#002"]
+    }
+  ],
+  "caveats": [
+    "Inner race faults (IR) can be masked by high-energy shaft and gear harmonics, making them harder to detect.",
+    "Rolling element (B) faults can be challenging to distinguish from other background vibrations, especially at lower frequencies."
+  ]
+}

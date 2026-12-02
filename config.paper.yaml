@@ -1,0 +1,49 @@
+data_dir: data/CWRU/Data
+corpus_dir: corpus/build
+runs_dir: runs
+retriever: bm25
+k_per_query: 3
+max_chunks: 12
+repeats: 5
+seed_base: 1000
+max_repairs: 2
+max_json_retries: 2
+validate_timeout_s: 300
+eval_timeout_s: 3600
+mem_gb: 6
+conditions:
+- C0_none
+- C1_open
+- C2_corrupted
+- C3_irrelevant
+models:
+- name: llama3.1-8b
+  backend: openai
+  base_url: http://localhost:11434/v1
+  model: llama3.1-8b-16k
+  temperature: 0.7
+  max_tokens: 4096
+  timeout_s: 1200
+- name: qwen2.5-32b
+  backend: openai
+  base_url: http://localhost:11434/v1
+  model: qwen2.5-32b-16k
+  temperature: 0.7
+  max_tokens: 4096
+  timeout_s: 2400
+- name: qwen2.5-coder-32b
+  backend: openai
+  base_url: http://localhost:11434/v1
+  model: qwen2.5-coder-32b-16k
+  temperature: 0.7
+  max_tokens: 4096
+  timeout_s: 2400
+- name: gemma3-27b
+  backend: openai
+  base_url: http://localhost:11434/v1
+  model: gemma3-27b-16k
+  temperature: 0.7
+  max_tokens: 4096
+  timeout_s: 2400
+compiler: qwen2.5-coder-32b
+toolbox_compiler: qwen2.5-coder-32b

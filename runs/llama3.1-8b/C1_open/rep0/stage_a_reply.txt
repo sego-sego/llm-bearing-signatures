@@ -1,0 +1,95 @@
+{
+  "preprocessing": [
+    {
+      "step": "Select higher bearing mode",
+      "purpose": "Amplify bearing fault signal and reduce interference from shaft and gear energy",
+      "sources": ["bechhoefer2009#003"]
+    },
+    {
+      "step": "Use high-frequency window close to accelerometer resonance",
+      "purpose": "Amplify bearing fault signal and reduce interference from other sources",
+      "sources": ["bechhoefer2009#003"]
+    },
+    {
+      "step": "Apply band-pass filtering based on kurtosis",
+      "purpose": "Identify frequency bands with high kurtosis values for demodulation",
+      "sources": ["peeters2016#007"]
+    },
+    {
+      "step": "Remove phase averages from resampled data",
+      "purpose": "Isolate and remove synchronous vibrations excitations",
+      "sources": ["klein2011#003"]
+    },
+    {
+      "step": "Apply de-phasing process",
+      "purpose": "Enhance resolution and remove phase errors",
+      "sources": ["klein2011#003"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics of BPFO, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "peak amplitude 2.5 times higher than healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["bechhoefer2009#002", "nasa_cr1974#032"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "spectrum",
+      "evidence": "harmonics of BPFI, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "peak amplitude 2.5 times higher than healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["bechhoefer2009#002", "nasa_cr1974#032"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "cepstrum",
+      "evidence": "kurtosis values in frequency bands around BSF",
+      "modulation": "sidebands spaced by FTF",
+      "condition": "kurtosis value 2.5 times higher than healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["peeters2016#007", "klein2011#003"]
+    },
+    {
+      "id": "R4",
+      "fault": "OR",
+      "base_frequency": "none",
+      "domain": "time",
+      "evidence": "amplitude modulation of 28 KHz signal",
+      "modulation": "sidebands spaced by BPFI",
+      "condition": "peak amplitude 2.5 times higher than healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["nasa_cr1974#005"]
+    },
+    {
+      "id": "R5",
+      "fault": "IR",
+      "base_frequency": "none",
+      "domain": "time",
+      "evidence": "amplitude modulation of 28 KHz signal",
+      "modulation": "sidebands spaced by BPFO",
+      "condition": "peak amplitude 2.5 times higher than healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["nasa_cr1974#005"]
+    }
+  ],
+  "caveats": [
+    "Fault detection may be difficult for ball faults due to lack of clear sidebands in the spectrum",
+    "Ensemble averaging and de-phasing may be required to enhance resolution and remove phase errors"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+ "model": "gemma3-27b",
+ "rules_model": "gemma3-27b",
+ "code_model": "gemma3-27b",
+ "arm": "end_to_end",
+ "condition": "C3_irrelevant",
+ "rep": 3,
+ "seed": 1003,
+ "status": "ok",
+ "t_start": "2026-12-02 15:04:58",
+ "kin_probe": {
+  "FTF": "wrong",
+  "BPFO": "wrong",
+  "BPFI": "wrong",
+  "BSF": "wrong",
+  "n_correct": 0,
+  "race_swapped": false
+ },
+ "stage_a_attempts": 1,
+ "rules_check": {
+  "schema_ok": true,
+  "problems": [],
+  "n_rules": 5,
+  "faults_covered": [
+   "B",
+   "IR",
+   "OR"
+  ],
+  "mapping": {
+   "by_fault": {
+    "OR": [
+     "BPFO"
+    ],
+    "IR": [
+     "BPFI"
+    ],
+    "B": [
+     "BSF"
+    ]
+   },
+   "mapping_correct": true,
+   "race_swapped": false,
+   "n_wrong": 0
+  },
+  "mapping_correct": true,
+  "race_swapped": false,
+  "frac_rules_cited": 0.0,
+  "n_citations": 0,
+  "frac_citations_valid": null,
+  "domains": [
+   "envelope_spectrum",
+   "spectrum"
+  ],
+  "mentions": {
+   "envelope": true,
+   "sideband": true,
+   "slip": false,
+   "cepstr": false,
+   "kurtos": false
+  }
+ },
+ "repairs_used": 0,
+ "validation": {
+  "contract_ok": true,
+  "max_seconds_per_call": 0.001,
+  "static_error": null
+ },
+ "synthetic_pass": 0,
+ "synthetic_swap": false,
+ "eval": {
+  "bal_acc": 0.4131,
+  "false_alarm": 0.3429,
+  "detection": 0.4577,
+  "type_acc_detected": 0.6555,
+  "recall_IR": 0.7667,
+  "recall_OR": 0.2286,
+  "recall_B": 0.0,
+  "confusion": [
+   [
+    23,
+    3,
+    2,
+    7
+   ],
+   [
+    28,
+    92,
+    0,
+    0
+   ],
+   [
+    170,
+    46,
+    64,
+    0
+   ],
+   [
+    84,
+    26,
+    10,
+    0
+   ]
+  ],
+  "placebo_bal_acc": 0.1491,
+  "knowledge_gain": 0.264,
+  "frac_nan_scores": 0.0,
+  "runtime_errors": 0
+ },
+ "t_end": "2026-12-02 15:10:31"
+}

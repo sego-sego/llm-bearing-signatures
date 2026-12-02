@@ -1,0 +1,84 @@
+```json
+{
+  "preprocessing": [
+    {"step": "Filter signal", "purpose": "Remove high-frequency noise", "sources": []},
+    {"step": "Compute envelope spectrum", "purpose": "Highlight bearing defect frequencies", "sources": []},
+    {"step": "Compute power spectrum", "purpose": "Baseline for comparison and additional features", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "1x BPFO, 2x BPFO",
+      "modulation": "none",
+      "condition": "Amplitude of 1x BPFO is > 2.5 times the average amplitude of the envelope spectrum excluding frequencies near fr and its harmonics.",
+      "tolerance": "+- 5%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "spectrum",
+      "evidence": "Sidebands at fr +/- k*BPFO, k=1,2",
+      "modulation": "fr",
+      "condition": "Amplitude of sidebands is > 2 times the noise floor.",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "1x BPFI, 2x BPFI",
+      "modulation": "none",
+      "condition": "Amplitude of 1x BPFI is > 2.5 times the average amplitude of the envelope spectrum excluding frequencies near fr and its harmonics.",
+      "tolerance": "+- 5%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "spectrum",
+      "evidence": "Sidebands at fr +/- k*BPFI, k=1,2",
+      "modulation": "fr",
+      "condition": "Amplitude of sidebands is > 2 times the noise floor.",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    },
+    {
+      "id": "R5",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "1x BSF, 2x BSF",
+      "modulation": "none",
+      "condition": "Amplitude of 1x BSF is > 2.5 times the average amplitude of the envelope spectrum excluding frequencies near fr and its harmonics.",
+      "tolerance": "+- 5%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R6",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "2x BSF",
+      "modulation": "none",
+      "condition": "Amplitude of 2x BSF is > 2 times the amplitude of 1x BSF",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    }
+  ],
+  "caveats": ["Distinguishing between IR and OR faults can be difficult, especially at high speeds, due to potential overlap of sideband frequencies. Ball faults can be masked by other vibrations. The given thresholds are indicative and may require adjustment based on specific machine characteristics."]
+}
+```

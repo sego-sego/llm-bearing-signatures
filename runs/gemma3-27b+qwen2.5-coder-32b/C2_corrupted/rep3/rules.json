@@ -1,0 +1,106 @@
+{
+ "preprocessing": [
+  {
+   "step": "Resample signal to constant angular increments",
+   "purpose": "Account for potential speed variations and align features to shaft rotation",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Bandpass filter signal",
+   "purpose": "Reduce noise and focus on relevant frequency range",
+   "sources": [
+    "peeters2016#003",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Generate envelope spectrum",
+   "purpose": "Detect modulated signals caused by impacts at bearing defects",
+   "sources": [
+    "nasa_tm108491#009",
+    "gelman2013#002",
+    "klein2011#004",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "step": "Calculate spectral kurtosis",
+   "purpose": "Identify optimal demodulation band for envelope analysis",
+   "sources": [
+    "peeters2016#003"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFO (k*BPFO, k=1,2,3...)",
+   "modulation": "Sidebands spaced by fr around BPFO harmonics",
+   "condition": "Amplitude of BPFO harmonics is at least 3x higher than in a healthy baseline recording",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": [
+    "nasa_cr1974#005",
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFI (k*BPFI, k=1,2,3...)",
+   "modulation": "Sidebands spaced by fr around BPFI harmonics",
+   "condition": "Amplitude of BPFI harmonics is at least 3x higher than in a healthy baseline recording",
+   "tolerance": "+- 2%",
+   "confidence": 0.75,
+   "sources": [
+    "klein2011#004",
+    "nasa_tm108491#015",
+    "gelman2013#003"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BSF (k*BSF, k=1,2,3...); significant energy at 2*BSF",
+   "modulation": "Amplitude modulation by FTF",
+   "condition": "Amplitude of BSF harmonics is at least 2x higher than in a healthy baseline recording",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": [
+    "klein2011#004",
+    "nasa_tm108491#015",
+    "gelman2013#003"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "none",
+   "domain": "spectrum",
+   "evidence": "Sidebands around harmonics of shaft speed (fr) spaced by BPFO.",
+   "modulation": "BPFO",
+   "condition": "Presence of clear and consistent sidebands with amplitude at least 2x baseline noise.",
+   "tolerance": "+- 2%",
+   "confidence": 0.7,
+   "sources": [
+    "nasa_tm108491#015"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between IR and OR faults can be difficult if the amplitudes are similar and masking noise is present.",
+  "Ball fault detection can be challenging due to lower amplitudes compared to race faults and potential masking by other frequencies.",
+  "The effectiveness of envelope analysis relies on a strong high-frequency resonance; if the resonance is weak or unknown, detection performance will degrade.",
+  "Speed variations can affect the accuracy of order tracking and harmonic analysis."
+ ]
+}

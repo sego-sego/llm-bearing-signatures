@@ -1,0 +1,86 @@
+{
+ "preprocessing": [
+  {
+   "step": "Bandpass filter the accelerometer signal",
+   "purpose": "Reduce noise and focus on bearing frequencies.",
+   "sources": []
+  },
+  {
+   "step": "Calculate the RMS value of the signal",
+   "purpose": "Establish a baseline for overall vibration levels.",
+   "sources": []
+  },
+  {
+   "step": "Compute the envelope spectrum",
+   "purpose": "Highlight frequencies modulated by bearing defects.",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFO (1x, 2x, 3x)",
+   "modulation": "None",
+   "condition": "Amplitude of BPFO harmonics is > 3x the baseline RMS level.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFI (1x, 2x, 3x)",
+   "modulation": "None",
+   "condition": "Amplitude of BPFI harmonics is > 3x the baseline RMS level.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BSF (1x, 2x, 3x), and 4*BSF",
+   "modulation": "None",
+   "condition": "Amplitude of BSF harmonics is > 3x the baseline RMS level.",
+   "tolerance": "+- 2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "spectrum",
+   "evidence": "Sidebands at fr +/- BPFO",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands > 2x the baseline RMS level.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": []
+  },
+  {
+   "id": "R5",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "spectrum",
+   "evidence": "Sidebands at fr +/- BPFI",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands > 2x the baseline RMS level.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be challenging, especially at higher shaft speeds, due to potential overlap of their harmonic frequencies.",
+  "Ball fault detection can be masked by other sources of vibration, especially if the ball defect is small.",
+  "The rules rely on a clean baseline measurement from the healthy machine; any significant variations in operating conditions can affect the accuracy of the diagnosis."
+ ]
+}

@@ -1,0 +1,77 @@
+```json
+{
+  "preprocessing": [
+    {
+      "step": "Filter the accelerometer signal with a high-pass filter",
+      "purpose": "Remove low-frequency noise and DC offset, preparing for BEA.",
+      "sources": ["bechhoefer2009#002", "nasa_tm108491#009"]
+    },
+    {
+      "step": "Demodulate the high-pass filtered signal using a bandpass filter centered at a hypothesized resonant frequency.",
+      "purpose": "Extract the envelope of the bearing signal for BEA.",
+      "sources": ["bechhoefer2009#002", "nasa_tm108491#009"]
+    },
+    {
+      "step": "Calculate the power spectrum of the demodulated signal.",
+      "purpose": "Identify characteristic frequencies in the envelope spectrum.",
+      "sources": ["bechhoefer2009#002", "gelman2013#002", "nasa_tm108491#009"]
+    },
+    {
+      "step": "Calculate the RMS value of the demodulated signal.",
+      "purpose": "Provide an overall health indicator.",
+      "sources": ["bechhoefer2009#003"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Presence of significant peaks at BPFO and its harmonics (2xBPFO, 3xBPFO).",
+      "modulation": "Sidebands spaced by fr around BPFO and its harmonics.",
+      "condition": "Amplitude of BPFO harmonic peaks is at least 3 times the baseline RMS amplitude.",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": ["bechhoefer2009#002", "gelman2013#002", "klein2011#004", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Presence of significant peaks at BPFI and its harmonics (2xBPFI, 3xBPFI).",
+      "modulation": "Sidebands spaced by fr around BPFI and its harmonics.",
+      "condition": "Amplitude of BPFI harmonic peaks is at least 3 times the baseline RMS amplitude.",
+      "tolerance": "+-2%",
+      "confidence": 0.75,
+      "sources": ["bechhoefer2009#002", "gelman2013#002", "klein2011#004", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Presence of significant peaks at BSF and its harmonics (2xBSF, 3xBSF).",
+      "modulation": "Sidebands spaced by FTF around BSF and its harmonics.",
+      "condition": "Amplitude of BSF harmonic peaks is at least 3 times the baseline RMS amplitude.",
+      "tolerance": "+-2%",
+      "confidence": 0.6,
+      "sources": ["klein2011#004", "peeters2016#007"]
+    },
+    {
+      "id": "R4",
+      "fault": "OR",
+      "base_frequency": "none",
+      "domain": "spectrum",
+      "evidence": "Increased RMS value of the demodulated signal.",
+      "modulation": "none",
+      "condition": "RMS value is at least 2 times the baseline RMS value.",
+      "tolerance": "none",
+      "confidence": 0.6,
+      "sources": ["bechhoefer2009#003"]
+    }
+  ],
+  "caveats": ["Distinguishing between OR and IR faults can be challenging, especially at high speeds, due to potential overlap of their harmonic frequencies. Rolling element faults are often the most difficult to detect due to lower amplitude signals."]
+}
+```

@@ -1,0 +1,45 @@
+{
+  "preprocessing": [
+    {"step": "Apply a bandpass filter centered around BPFO, BPFI, BSF, and 2*BSF", "purpose": "Isolate relevant frequency components for fault detection", "sources": []},
+    {"step": "Compute envelope spectrum", "purpose": "Enhance detection of modulated signals indicative of bearing faults", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Expected sidebands spaced by fr",
+      "condition": "Amplitude of BPFO and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Expected sidebands spaced by fr",
+      "condition": "Amplitude of BPFI and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "spectrum",
+      "evidence": "BSF and its harmonics, k=1..3",
+      "modulation": "Expected sidebands spaced by FTF",
+      "condition": "Amplitude of BSF and its harmonics significantly higher than in healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.7,
+      "sources": []
+    }
+  ],
+  "caveats": ["Detecting inner race faults can be challenging due to the complex motion and potential masking by other frequencies. Ball fault detection may be less confident due to lower energy compared to race faults."]
+}

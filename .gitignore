@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+runs/_cache/
+runs/_data_cache/
+data/
+corpus/docs/
+config.yaml

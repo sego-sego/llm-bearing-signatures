@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Demodulate the signal using a high-frequency resonance near the accelerometer's natural resonance",
+      "purpose": "Amplify the bearing fault signal and increase the probability of fault detection",
+      "sources": ["bechhoefer2009#003", "bechhoefer2009#002"]
+    },
+    {
+      "step": "Generate the envelope spectrum using the Hilbert transform",
+      "purpose": "Extract the bearing fault frequencies from the envelope signal",
+      "sources": ["nasa_cr1974#005", "klein2011#003"]
+    },
+    {
+      "step": "Apply spectral kurtosis analysis to identify appropriate frequency bands for demodulation",
+      "purpose": "Select optimal frequency bands for demodulation based on high kurtosis values",
+      "sources": ["peeters2016#007"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BPFO, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of harmonics is more than 2x baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["nasa_cr1974#005", "nasa_tm108491#015"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BPFI, k=1..3",
+      "modulation": "sidebands spaced by fr",
+      "condition": "amplitude of harmonics is more than 2x baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["nasa_cr1974#005", "nasa_tm108491#015"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "harmonics k*BSF, k=1..3",
+      "modulation": "sidebands spaced by FTF",
+      "condition": "amplitude of harmonics is more than 2x baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["nasa_cr1974#005", "klein2011#003"]
+    }
+  ],
+  "caveats": [
+    "Inner race defects may be harder to detect due to lower energy impact compared to outer race defects",
+    "Rolling element defects may be harder to identify without envelope analysis due to their low energy content"
+  ]
+}

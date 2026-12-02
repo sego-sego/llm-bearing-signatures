@@ -1,0 +1,145 @@
+# Open corpus for the LLM-rules experiment (selected 2026-10-26, criteria in CORPUS.md).
+# Entries with `enabled: false` are skipped by fetch_corpus.py and build_corpus.py.
+# Fix the corpus BEFORE the main runs: changing it later makes C1-C3 runs incomparable.
+# Fill docs/ with:   python src/fetch_corpus.py corpus/manifest.yaml
+# Then build:        python src/build_corpus.py corpus/manifest.yaml corpus/build
+#
+# redistribute: yes -> the PDF/text may be published with the paper (public domain or CC-BY);
+#               no  -> use locally, publish only the reference, URL and sha256 from build_log.json.
+# Screening notes come from checking each document's metadata/abstract and contents list
+# (envelope / defect frequencies / fault patterns / mention of benchmark datasets).
+
+documents:
+  # ---------- core review and early method papers (Australian DSTO, via DTIC) ----------
+  - id: howard1994
+    enabled: false   # 2026-10-26: source unavailable (DTIC maintenance / SKF 404); set true once downloaded
+    role: open
+    url: https://apps.dtic.mil/sti/pdfs/ADA291123.pdf
+    path: docs/open/howard1994.pdf
+    source: "Howard I. A Review of Rolling Element Bearing Vibration: Detection, Diagnosis and Prognosis. DSTO-RR-0013, DSTO AMRL, Melbourne, 1994 (DTIC ADA291123)"
+    license: "approved for public release (DSTO; Crown copyright)"
+    redistribute: no
+    notes: "~80 pp. Kinematic formulas, HFRT/envelope, outer/inner/rolling-element patterns with shaft/cage modulation, slip, kurtosis/crest-factor trending, spectral-comparison thresholds. No CWRU."
+  - id: howard1989
+    enabled: false   # 2026-10-26: source unavailable (DTIC maintenance / SKF 404); set true once downloaded
+    role: open
+    url: https://apps.dtic.mil/sti/pdfs/ADA218367.pdf
+    path: docs/open/howard1989.pdf
+    source: "Howard I.M. Complex Demodulation for Bearing Fault Detection. ARL Propulsion TM 468, Aeronautical Research Laboratory, Melbourne, 1989 (DTIC ADA218367)"
+    license: "approved for public release (DSTO; Crown copyright)"
+    redistribute: no
+    notes: "22 pp. Digital demodulation of structural resonances, envelope spectrum harmonics of outer-race pass rate."
+  - id: toersen1996
+    enabled: false   # 2026-10-26: source unavailable (DTIC maintenance / SKF 404); set true once downloaded
+    role: open
+    url: https://apps.dtic.mil/sti/tr/pdf/ADP010223.pdf
+    path: docs/open/toersen1996.pdf
+    source: "Toersen H. Application of an Envelope Technique in the Detection of Ball Bearing Defects in a Laboratory Experiment. Technology Showcase: Integrated Monitoring, Diagnostics and Failure Prevention, Mobile AL, 1996 (DTIC ADP010223)"
+    license: "DTIC Distribution Statement A, unlimited"
+    redistribute: no
+    notes: "Envelope procedure, outer/inner/ball signatures, rotation-frequency sidebands, cage sidebands; SKF 6207 rig. No CWRU."
+
+  # ---------- NASA reports (US Government works, public domain) ----------
+  - id: nasa_tm108491
+    role: open
+    url: https://ntrs.nasa.gov/api/citations/19950021943/downloads/19950021943.pdf
+    path: docs/open/nasa_tm108491.pdf
+    source: "Zoladz T., Earhart E., Fiorucci T. NASA TM-108491 (CDDF Final Report No. 93-10), MSFC, May 1995 - full title to be taken from the downloaded PDF"
+    license: "US Government work, unlimited distribution"
+    redistribute: yes
+    notes: "48 pp. Defect frequencies (appendix), Hilbert envelope, seeded inner-race and rolling-element faults."
+  - id: nasa_cr1974
+    role: open
+    url: https://ntrs.nasa.gov/api/citations/19740020847/downloads/19740020847.pdf
+    path: docs/open/nasa_cr1974.pdf
+    source: "Meacher J., Chen H.M. Design and Fabrication of Prototype System for Early Warning of Impending Bearing Failure. MTI for NASA MSFC, NAS8-25706, 1974"
+    license: "US Government-sponsored report, public"
+    redistribute: yes
+    notes: "~40 pp + appendices. Resonance excitation, envelope detection, defect rates for inner race / ball / outer race."
+  - id: nasa_cr144114
+    role: open
+    url: https://ntrs.nasa.gov/api/citations/19760007379/downloads/19760007379.pdf
+    path: docs/open/nasa_cr144114.pdf
+    source: "Wilson D.S., Frarey J.L. Investigations of a Bearing Fault Detector for Railroad Bearings. NASA CR-144114, 1975"
+    license: "Work of the US Gov., public use permitted"
+    redistribute: yes
+    notes: "Band-pass filter + demodulator on new and damaged roller bearings."
+  - id: nasa_tb1972
+    role: open
+    url: https://ntrs.nasa.gov/api/citations/19720000688/downloads/19720000688.pdf
+    path: docs/open/nasa_tb1972.pdf
+    source: "Burchill R.F., Frarey J.L. New Detection Method for Rolling Element and Bearing Defects. NASA Tech Brief B72-10689, 1972"
+    license: "US Government work"
+    redistribute: yes
+    notes: "2 pp. High-frequency resonance technique; modulation logic for ball / race defects."
+
+  # ---------- open-access papers, CC BY 3.0 (PHM Society) ----------
+  - id: bechhoefer2009
+    role: open
+    url: https://papers.phmsociety.org/index.php/phmconf/article/download/1467/433
+    path: docs/open/bechhoefer2009.pdf
+    source: "Bechhoefer E., Menon P. Bearing Envelope Analysis Window Selection. Annual Conference of the PHM Society, 2009"
+    license: CC-BY-3.0-US
+    redistribute: yes
+    notes: "Demodulation band choice, defect frequency formulas, sidebands. Helicopter fan bearing data, no CWRU."
+  - id: klein2011
+    role: open
+    url: https://papers.phmsociety.org/index.php/ijphm/article/download/1360/343
+    path: docs/open/klein2011.pdf
+    source: "Klein R., Rudyk E., Masad E., Issacharoff M. Model Based Approach for Identification of Gears and Bearings Failure Modes. International Journal of Prognostics and Health Management, 2011"
+    license: CC-BY-3.0-US
+    redistribute: yes
+    notes: "Envelope, kurtogram band selection, cepstrum, bearing tones BPFI/BPFO/BSF/2BSF/FTF. PHM'09 gearbox data, no CWRU."
+  - id: gelman2013
+    role: open
+    url: https://papers.phmsociety.org/index.php/ijphm/article/download/2056/1062
+    path: docs/open/gelman2013.pdf
+    source: "Gelman L., Patel T.H., Murray B., Thomson A. Rolling Bearing Diagnosis Based on the Higher Order Spectra. International Journal of Prognostics and Health Management, 2013"
+    license: CC-BY-3.0-US
+    redistribute: yes
+    notes: "Squared envelope spectrum, spectral kurtosis band selection, defect frequencies and harmonics. Own rig, no CWRU."
+  - id: peeters2016
+    role: open
+    url: https://papers.phmsociety.org/index.php/phme/article/download/1620/583
+    path: docs/open/peeters2016.pdf
+    source: "Peeters C., Guillaume P., Helsen J. Vibration-based bearing fault detection on experimental wind turbine gearbox data. PHM Society European Conference 3(1), 2016"
+    license: CC-BY-3.0-US
+    redistribute: yes
+    notes: "Cepstral editing (removal of deterministic components), spectral kurtosis, squared envelope spectrum. NREL data, no CWRU."
+
+  # ---------- manufacturer guide (copyrighted; local use only) ----------
+  - id: skf_cm5003
+    enabled: false   # 2026-10-26: source unavailable (DTIC maintenance / SKF 404); set true once downloaded
+    role: open
+    url: https://cdn.skfmediahub.skf.com/api/public/0901d196801082e3/pdf_preview_medium/0901d196801082e3_pdf_preview_medium.pdf
+    path: docs/open/skf_cm5003.pdf
+    source: "SKF Reliability Systems. Vibration Diagnostic Guide, CM5003 (rev. 9-00), 2000"
+    license: "(c) SKF 2000, all rights reserved; publicly downloadable"
+    redistribute: no
+    notes: "Defect frequency formulas, enveloping, outer/inner (shaft-speed sidebands)/ball (cage modulation) patterns, severity guidance with advice to trend. URL is a 'preview' rendition: check the page count on download."
+
+  # ---------- deliberately NOT included (leakage risk; kept for a sensitivity analysis) ----------
+  # Kim S., An D., Choi J.-H. Diagnostics 101: A Tutorial for Fault Diagnostics of Rolling Element
+  #   Bearing Using Envelope Analysis in MATLAB. Applied Sciences 10:7302, 2020 (CC BY) - best modern
+  #   tutorial, but demonstrated on CWRU.
+  # Moshrefzadeh A., Fasana A. The Autogram. MSSP 105, 2018 (AAM, CC BY-NC-ND) - CWRU only.
+  # Chen X. et al. Improved Kurtogram. Sensors 16:1482, 2016 (CC BY) - substantial CWRU case.
+  # Kim S., Lim C., Choi J.-H. Feature extraction for bearing prognostics. PHM 2017 (CC BY) - IMS data
+  #   (planned second evaluation set).
+
+  # ---------- irrelevant corpus (C3): same industrial register, no bearing diagnostics ----------
+  - id: doe_pumps
+    role: irrelevant
+    url: https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf
+    path: docs/irrelevant/doe_pumps.pdf
+    source: "US DOE / NREL. Improving Pumping System Performance: A Sourcebook for Industry, 2nd ed. DOE/GO-102006-2079, 2006"
+    license: "US Government work"
+    redistribute: yes
+    notes: "Pump system efficiency; spot-check that no bearing-diagnostics content is retrieved."
+  - id: doe_pump_tip3
+    role: irrelevant
+    url: https://www.energy.gov/sites/prod/files/2014/05/f16/efficient_centrifug_pumps.pdf
+    path: docs/irrelevant/doe_pump_tip3.pdf
+    source: "US DOE. Select an Energy-Efficient Centrifugal Pump. Pumping Systems Tip Sheet #3, DOE/GO-102005-2157, 2005"
+    license: "US Government work"
+    redistribute: yes

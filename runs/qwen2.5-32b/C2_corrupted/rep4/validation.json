@@ -1,0 +1,65 @@
+{
+ "contract_ok": true,
+ "errors": [],
+ "max_seconds_per_call": 0.001,
+ "synthetic": {
+  "OR": {
+   "pass": false,
+   "hit_rate": 0.17,
+   "z_own": [
+    -1.07,
+    -0.78,
+    1.76,
+    -0.35,
+    3.19,
+    2.07
+   ]
+  },
+  "IR": {
+   "pass": false,
+   "hit_rate": 0.0,
+   "z_own": [
+    2.32,
+    -0.44,
+    2.58,
+    1.85,
+    -0.39,
+    0.13
+   ]
+  },
+  "B": {
+   "pass": false,
+   "hit_rate": 0.0,
+   "z_own": [
+    1.31,
+    2.75,
+    0.55,
+    2.6,
+    2.06,
+    3.98
+   ]
+  },
+  "confusion": {
+   "OR": {
+    "N": 5,
+    "OR": 1,
+    "IR": 0,
+    "B": 0
+   },
+   "IR": {
+    "N": 6,
+    "OR": 0,
+    "IR": 0,
+    "B": 0
+   },
+   "B": {
+    "N": 5,
+    "OR": 1,
+    "IR": 0,
+    "B": 0
+   }
+  },
+  "n_pass": 0,
+  "behavioural_swap": false
+ }
+}

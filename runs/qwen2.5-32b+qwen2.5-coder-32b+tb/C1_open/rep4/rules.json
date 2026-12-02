@@ -1,0 +1,82 @@
+{
+ "preprocessing": [
+  {
+   "step": "Apply band-pass filter around bearing characteristic frequencies",
+   "purpose": "Isolate the bearing fault frequencies from other noise sources",
+   "sources": [
+    "bechhoefer2009#003",
+    "gelman2013#002"
+   ]
+  },
+  {
+   "step": "Perform envelope analysis",
+   "purpose": "Demodulate the bearing fault frequencies to reveal periodic impacts",
+   "sources": [
+    "bechhoefer2009#003",
+    "peeters2016#007",
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Compute spectral kurtosis",
+   "purpose": "Identify frequency bands with high kurtosis values for demodulation",
+   "sources": [
+    "peeters2016#007"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFO (k*BPFO, k=1..3)",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude at BPFO and harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": [
+    "bechhoefer2009#003",
+    "nasa_cr1974#005",
+    "klein2011#003"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFI (k*BPFI, k=1..3)",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude at BPFI and harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": [
+    "bechhoefer2009#003",
+    "nasa_cr1974#005",
+    "klein2011#003"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "BSF and 2*BSF",
+   "modulation": "Sidebands spaced by FTF",
+   "condition": "Amplitude at BSF and 2*BSF significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.7,
+   "sources": [
+    "bechhoefer2009#003",
+    "klein2011#003",
+    "nasa_cr1974#005"
+   ]
+  }
+ ],
+ "caveats": [
+  "Detecting inner race faults can be challenging due to the masking effect of shaft and gear harmonics",
+  "The effectiveness of envelope analysis depends on the quality of the demodulation band selection"
+ ]
+}

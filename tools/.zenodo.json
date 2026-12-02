@@ -1,0 +1,12 @@
+{
+  "title": "What Documents Teach a Language Model About Bearing Diagnosis: code, prompts, corpus and experiment records",
+  "upload_type": "software",
+  "description": "Harness, prompts, open document corpus, hand-written reference implementations and the complete records of all runs (rules, generated programs, validation results and the scores of every evaluation segment) for the paper by A.E. Hramov and A.N. Pisarchik on extracting executable bearing-fault signatures from documents with locally run language models (Qwen2.5-32B, Gemma-3-27B, Qwen2.5-Coder-32B). The CWRU and IMS data are not redistributed.",
+  "creators": [
+    {"name": "Hramov, Alexander E.", "affiliation": "Plekhanov Russian University of Economics", "orcid": "0000-0003-2787-2530"},
+    {"name": "Pisarchik, Alexander N.", "affiliation": "Universidad Politécnica de Madrid", "orcid": "0000-0003-2471-2507"}
+  ],
+  "license": "MIT",
+  "keywords": ["large language models", "fault diagnosis", "rolling-element bearings", "envelope analysis", "knowledge extraction", "retrieval-augmented generation"],
+  "access_right": "open"
+}

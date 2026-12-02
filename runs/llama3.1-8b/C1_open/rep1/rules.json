@@ -1,0 +1,82 @@
+{
+ "preprocessing": [
+  {
+   "step": "Apply high-pass filter near accelerometer resonance",
+   "purpose": "Amplify bearing fault signal",
+   "sources": [
+    "bechhoefer2009#003"
+   ]
+  },
+  {
+   "step": "Resample data at constant angular increments",
+   "purpose": "Account for speed variation",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Remove phase averages from resampled data",
+   "purpose": "Isolate bearing vibrations",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Apply band-pass filtering based on kurtosis",
+   "purpose": "Identify demodulation bands",
+   "sources": [
+    "peeters2016#007"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics 2*BPFO, 3*BPFO",
+   "modulation": "fr",
+   "condition": "2.5x greater than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "spectrum",
+   "evidence": "harmonics 2*BPFI, 3*BPFI",
+   "modulation": "none",
+   "condition": "3x greater than healthy baseline",
+   "tolerance": "+-1% slip",
+   "confidence": 0.7,
+   "sources": [
+    "nasa_tm108491#015",
+    "gelman2013#003"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "cepstrum",
+   "evidence": "kurtosis > 3",
+   "modulation": "2*BSF",
+   "condition": "2x greater than healthy baseline",
+   "tolerance": "+-1% slip",
+   "confidence": 0.6,
+   "sources": [
+    "peeters2016#001",
+    "klein2011#004"
+   ]
+  }
+ ],
+ "caveats": [
+  "Rolling element bearing faults can be challenging to detect due to the presence of other noise sources and the need for high-resolution spectra. Additionally, some faults may not produce distinctive spectral signatures, making them harder to diagnose."
+ ]
+}

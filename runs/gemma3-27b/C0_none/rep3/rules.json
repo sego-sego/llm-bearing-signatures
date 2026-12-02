@@ -1,0 +1,91 @@
+{
+ "preprocessing": [
+  {
+   "step": "Filter signal",
+   "purpose": "Remove high-frequency noise",
+   "sources": []
+  },
+  {
+   "step": "Compute envelope spectrum",
+   "purpose": "Demodulate signal to highlight bearing fault frequencies",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "1x BPFO and harmonics up to 5x BPFO",
+   "modulation": "none",
+   "condition": "Amplitude of 1x BPFO exceeds 3 times the standard deviation of the envelope spectrum background noise.",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "spectrum",
+   "evidence": "Sidebands at fr +/- k*BPFO, k=1,2",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands exceeds 2 times the standard deviation of the spectrum background noise.",
+   "tolerance": "+-2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "1x BPFI and harmonics up to 5x BPFI",
+   "modulation": "none",
+   "condition": "Amplitude of 1x BPFI exceeds 3 times the standard deviation of the envelope spectrum background noise.",
+   "tolerance": "+-2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R4",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "spectrum",
+   "evidence": "Sidebands at fr +/- k*BPFI, k=1,2",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands exceeds 2 times the standard deviation of the spectrum background noise.",
+   "tolerance": "+-2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R5",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "1x BSF and harmonics up to 5x BSF",
+   "modulation": "none",
+   "condition": "Amplitude of 1x BSF exceeds 3 times the standard deviation of the envelope spectrum background noise.",
+   "tolerance": "+-2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R6",
+   "fault": "B",
+   "base_frequency": "2*BSF",
+   "domain": "spectrum",
+   "evidence": "2x BSF",
+   "modulation": "none",
+   "condition": "Amplitude of 2x BSF exceeds 2 times the standard deviation of the spectrum background noise.",
+   "tolerance": "+-2%",
+   "confidence": 0.6,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Distinguishing between IR and OR faults can be difficult if the shaft speed is low or if there is significant noise. Ball faults can be masked by cage defects (FTF and its harmonics) or other vibration sources. The rules rely on accurate estimation of the characteristic frequencies; errors in these estimations will degrade performance."
+ ]
+}

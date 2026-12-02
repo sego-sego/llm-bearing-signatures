@@ -1,0 +1,81 @@
+{
+ "preprocessing": [
+  {
+   "step": "Demodulate the accelerometer signal",
+   "purpose": "Isolate bearing defect frequencies from high-frequency carrier.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "step": "Calculate the envelope spectrum.",
+   "purpose": "Visualize the modulated bearing defect frequencies.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Normalize the amplitude of the envelope spectrum.",
+   "purpose": "Account for varying signal strengths and sensor sensitivities.",
+   "sources": [
+    "bechhoefer2009#003"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BPFO and its harmonics (up to 5th harmonic).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr) around BPFO and its harmonics.",
+   "condition": "Amplitude of BPFO harmonic(s) exceeds 3 standard deviations above the baseline BPFO amplitude observed in healthy bearings.",
+   "tolerance": "+- 2% slip",
+   "confidence": 0.8,
+   "sources": [
+    "gelman2013#002",
+    "klein2011#004",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BPFI and its harmonics (up to 5th harmonic).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr) around BPFI and its harmonics.",
+   "condition": "Amplitude of BPFI harmonic(s) exceeds 3 standard deviations above the baseline BPFI amplitude observed in healthy bearings.",
+   "tolerance": "+- 2% slip",
+   "confidence": 0.7,
+   "sources": [
+    "gelman2013#002",
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of peaks at BSF and 2*BSF and their harmonics.  Amplitude may be lower than OR/IR faults.",
+   "modulation": "Sidebands spaced by Fundamental Train Frequency (FTF) around BSF and 2*BSF.",
+   "condition": "Amplitude of BSF or 2*BSF exceeds 2.5 standard deviations above the baseline BSF amplitude observed in healthy bearings.",
+   "tolerance": "+- 2% slip",
+   "confidence": 0.6,
+   "sources": [
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be challenging, especially at higher speeds, due to potential masking of frequencies.  The presence of sidebands is crucial for accurate diagnosis.",
+  "Rolling element faults often have lower amplitudes in the envelope spectrum than OR/IR faults, making detection more difficult.",
+  "Gear mesh harmonics and other rotating machinery frequencies can interfere with bearing fault frequencies, requiring careful signal processing and filtering.",
+  "The accuracy of the characteristic frequencies (BPFO, BPFI, BSF, FTF) is critical for the success of these rules. Incorrect values will lead to misdiagnosis."
+ ]
+}

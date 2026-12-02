@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Perform envelope analysis using high-frequency resonance technique",
+      "purpose": "Amplify and demodulate bearing fault signals, reducing masking from shaft and gear harmonics",
+      "sources": ["bechhoefer2009#003", "bechhoefer2009#002", "klein2011#003"]
+    },
+    {
+      "step": "Apply band-pass filtering using spectral kurtosis",
+      "purpose": "Identify and select appropriate frequency bands for demodulation based on kurtosis",
+      "sources": ["peeters2016#007"]
+    },
+    {
+      "step": "Generate envelope spectrum using Hilbert transform",
+      "purpose": "Extract envelope signal to analyze amplitude modulation of bearing fault frequencies",
+      "sources": ["klein2011#003"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude at harmonics k*BPFO is greater than baseline by a factor of 10",
+      "tolerance": "+-2%",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude at harmonics k*BPFI is greater than baseline by a factor of 10",
+      "tolerance": "+-2%",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced by FTF",
+      "condition": "Amplitude at harmonics k*BSF is greater than baseline by a factor of 10",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": ["bechhoefer2009#003", "nasa_cr1974#005"]
+    }
+  ],
+  "caveats": [
+    "Detecting inner race faults can be difficult due to masking from shaft and gear harmonics, and the presence of jitter can spread higher order harmonics, making them less distinguishable.",
+    "Rolling element faults can be challenging to identify without envelope analysis due to the presence of amplitude modulation by the cage frequency."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+ "preprocessing": [
+  {
+   "step": "Apply band-pass filter to isolate frequency band of interest",
+   "purpose": "Remove noise and irrelevant frequencies",
+   "sources": []
+  },
+  {
+   "step": "Compute envelope spectrum",
+   "purpose": "Highlight modulation sidebands indicative of bearing faults",
+   "sources": []
+  },
+  {
+   "step": "Compute time-domain statistics",
+   "purpose": "Identify non-stationary features that may indicate faults",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFO, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is more than 2x baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFI, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of harmonics is more than 2x baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "spectrum",
+   "evidence": "Lines at BSF and its harmonics",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of BSF and harmonics is more than 2x baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.7,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Detecting inner race faults can be challenging due to the complexity of the BPFI signal and its interaction with other frequencies."
+ ]
+}

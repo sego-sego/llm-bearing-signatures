@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute envelope spectrum",
+      "purpose": "To isolate the high-frequency components related to bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute time-domain statistics",
+      "purpose": "To capture time-domain anomalies indicative of bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute spectral lines and harmonics",
+      "purpose": "To identify specific fault-related frequencies in the frequency domain",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics k*BPFO is significantly higher than baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics k*BPFI is significantly higher than baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics k*BSF is significantly higher than baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detecting IR and OR faults can be challenging due to the similarity in their characteristic frequencies, which can lead to potential misdiagnosis",
+    "The accuracy of fault detection can be influenced by the condition of the lubrication and the presence of other mechanical components that may introduce additional noise"
+  ]
+}

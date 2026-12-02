@@ -1,0 +1,107 @@
+{
+ "preprocessing": [
+  {
+   "step": "Resample signal to a constant angular rate.",
+   "purpose": "Compensate for speed variations and align bearing events to shaft rotation.",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Apply a bandpass filter centered on a high-frequency resonance.",
+   "purpose": "Enhance bearing fault signals and reduce masking from lower frequency components.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Demodulate the filtered signal to obtain the envelope.",
+   "purpose": "Extract the impulse repetition rate associated with bearing defects.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Calculate the power spectrum of the envelope.",
+   "purpose": "Visualize the modulated frequencies and identify potential fault indicators.",
+   "sources": [
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Constraint on the demodulation band: its width must be at least three times the highest envelope frequency that the rules analyse, i.e. at least 3*(3*max(BPFO, BPFI, 2*BSF) + fr) Hz; never select or use a narrower band, also not when it is chosen by spectral kurtosis. The envelope of a band of width W contains modulation frequencies up to about W/2 only, so a narrow band removes the fault modulation.",
+   "purpose": "keep the fault harmonics and sidebands in the demodulated signal",
+   "sources": [
+    "expert"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BPFO and its harmonics (k*BPFO, k=1,2,3).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr).",
+   "condition": "Envelope spectrum peak amplitude at BPFO is at least 3x higher than the baseline amplitude at BPFO (healthy bearing).",
+   "tolerance": "+/- 2% slip",
+   "confidence": 0.8,
+   "sources": [
+    "nasa_cr1974#005",
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BPFI and its harmonics (k*BPFI, k=1,2,3).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr).",
+   "condition": "Envelope spectrum peak amplitude at BPFI is at least 3x higher than the baseline amplitude at BPFI (healthy bearing).",
+   "tolerance": "+/- 2% slip",
+   "confidence": 0.75,
+   "sources": [
+    "klein2011#004",
+    "gelman2013#002"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant peaks at BSF and its harmonics (k*BSF, k=1,2,3).",
+   "modulation": "Sidebands spaced by fundamental train frequency (FTF).",
+   "condition": "Envelope spectrum peak amplitude at BSF is at least 3x higher than the baseline amplitude at BSF (healthy bearing).",
+   "tolerance": "+/- 2% slip",
+   "confidence": 0.6,
+   "sources": [
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "none",
+   "domain": "spectrum",
+   "evidence": "Increased kurtosis in the high-frequency band around the accelerometer resonance.",
+   "modulation": "none",
+   "condition": "Kurtosis value is 20% higher than the baseline kurtosis value.",
+   "tolerance": "none",
+   "confidence": 0.5,
+   "sources": [
+    "bechhoefer2009#002"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be difficult if the shaft speed is not constant or if there is significant noise at the characteristic frequencies.",
+  "Ball faults can be harder to detect than race faults, especially at higher speeds.",
+  "The presence of gear meshing frequencies can mask bearing fault frequencies, necessitating the use of higher-order bearing modes or advanced signal processing techniques.",
+  "The excerpts suggest envelope analysis is crucial, yet the excerpts also describe limitations of envelope detection and suggest other nonlinear methods. This creates a conflict; envelope analysis is the primary approach given the task constraints but awareness of its shortcomings is important."
+ ]
+}

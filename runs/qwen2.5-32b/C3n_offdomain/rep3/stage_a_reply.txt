@@ -1,0 +1,55 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute the envelope spectrum",
+      "purpose": "To highlight the characteristic frequencies and their harmonics in the signal",
+      "sources": []
+    },
+    {
+      "step": "Compute the cepstrum",
+      "purpose": "To detect periodicities and sidebands in the signal",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics significantly higher than healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics significantly higher than healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of harmonics significantly higher than healthy baseline",
+      "tolerance": "+-2%",
+      "confidence": 0.8,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detecting faults in the presence of strong noise or multiple simultaneous faults may be challenging due to overlapping frequency components."
+  ]
+}

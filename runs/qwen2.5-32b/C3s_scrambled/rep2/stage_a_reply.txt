@@ -1,0 +1,68 @@
+{
+  "preprocessing": [
+    {
+      "step": "Compute the envelope spectrum of the signal",
+      "purpose": "To isolate the high-frequency impact events that indicate bearing faults",
+      "sources": []
+    },
+    {
+      "step": "Compute the time-domain statistics (kurtosis, crest factor)",
+      "purpose": "To detect non-Gaussian signal characteristics that suggest faults",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Expected sidebands at multiples of fr",
+      "condition": "Amplitude of BPFO and its harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Expected sidebands at multiples of fr",
+      "condition": "Amplitude of BPFI and its harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3",
+      "modulation": "Expected sidebands at multiples of fr",
+      "condition": "Amplitude of BSF and its harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "2*BSF",
+      "modulation": "Expected sidebands at multiples of fr",
+      "condition": "Amplitude of 2*BSF is significantly higher than in the healthy baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Distinguishing between outer race (OR) and inner race (IR) faults can be difficult if the BPFO and BPFI frequencies are close to each other.",
+    "Ball (B) faults may not always generate strong sidebands or harmonics, leading to lower detection confidence."
+  ]
+}

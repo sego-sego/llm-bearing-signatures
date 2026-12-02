@@ -1,0 +1,83 @@
+```json
+{
+  "preprocessing": [
+    {"step": "Filter signal", "purpose": "Reduce noise and aliasing", "sources": []},
+    {"step": "Compute envelope spectrum", "purpose": "Highlight high-frequency transients associated with bearing defects", "sources": []}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "1x BPFO and its harmonics (2x, 3x BPFO)",
+      "modulation": "none",
+      "condition": "Amplitude of 1x BPFO is > 2.5x the maximum amplitude in the healthy baseline envelope spectrum, excluding DC and harmonics of fr",
+      "tolerance": "+- 5%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "spectrum",
+      "evidence": "Sidebands at fr +/- k*BPFO, k=1,2",
+      "modulation": "fr",
+      "condition": "Amplitude of sidebands is > 2x the average amplitude of the surrounding spectrum in the healthy baseline",
+      "tolerance": "+- 5%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "1x BPFI and its harmonics (2x, 3x BPFI)",
+      "modulation": "none",
+      "condition": "Amplitude of 1x BPFI is > 2.5x the maximum amplitude in the healthy baseline envelope spectrum, excluding DC and harmonics of fr",
+      "tolerance": "+- 5%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R4",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "spectrum",
+      "evidence": "Sidebands at fr +/- k*BPFI, k=1,2",
+      "modulation": "fr",
+      "condition": "Amplitude of sidebands is > 2x the average amplitude of the surrounding spectrum in the healthy baseline",
+      "tolerance": "+- 5%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R5",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "1x BSF and its harmonics (2x, 3x BSF)",
+      "modulation": "none",
+      "condition": "Amplitude of 1x BSF is > 2.5x the maximum amplitude in the healthy baseline envelope spectrum, excluding DC and harmonics of fr",
+      "tolerance": "+- 5%",
+      "confidence": 0.7,
+      "sources": []
+    },
+    {
+      "id": "R6",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "spectrum",
+      "evidence": "Peak at 2*BSF",
+      "modulation": "none",
+      "condition": "Amplitude of 2*BSF is > 2x the average amplitude of the surrounding spectrum in the healthy baseline",
+      "tolerance": "+- 5%",
+      "confidence": 0.6,
+      "sources": []
+    }
+  ],
+  "caveats": ["Distinguishing between OR and IR faults can be difficult, especially at higher speeds, due to overlapping frequency components. Ball faults are often harder to detect than race faults.  The presence of other machine vibrations can mask bearing faults.  These rules assume a relatively clean signal and accurate characteristic frequency calculations."]
+}
+```

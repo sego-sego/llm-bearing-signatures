@@ -1,0 +1,61 @@
+{
+  "preprocessing": [
+    {
+      "step": "Demodulate the signal using a high-frequency carrier near the accelerometer resonance.",
+      "purpose": "To extract the bearing fault signal from the high-frequency vibration and increase the probability of fault detection.",
+      "sources": ["bechhoefer2009#003", "bechhoefer2009#002"]
+    },
+    {
+      "step": "Apply band-pass filtering based on spectral kurtosis to identify appropriate frequency bands for demodulation.",
+      "purpose": "To isolate the demodulation band that contains the most non-Gaussian signal content indicative of bearing faults.",
+      "sources": ["peeters2016#007"]
+    },
+    {
+      "step": "Generate the envelope spectrum using the Hilbert transform.",
+      "purpose": "To analyze the amplitude modulations of the bearing fault frequencies.",
+      "sources": ["klein2011#003", "nasa_cr1974#005"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFO and its harmonics significantly higher than baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "klein2011#003", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by fr",
+      "condition": "Amplitude of BPFI and its harmonics significantly higher than baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.9,
+      "sources": ["bechhoefer2009#003", "klein2011#003", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "2*BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*2BSF, k=1..3",
+      "modulation": "Sidebands spaced by FTF",
+      "condition": "Amplitude of 2BSF and its harmonics significantly higher than baseline",
+      "tolerance": "+-2% slip",
+      "confidence": 0.8,
+      "sources": ["klein2011#003", "nasa_cr1974#005"]
+    }
+  ],
+  "caveats": [
+    "Detecting inner race faults (IR) might be challenging due to the masking effect of high-energy tones from shaft and gear harmonics.",
+    "Rolling element (B) faults may be less prominent in the raw signal and require careful demodulation to extract the fault frequency."
+  ]
+}

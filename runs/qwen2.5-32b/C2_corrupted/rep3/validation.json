@@ -1,0 +1,10 @@
+{
+ "contract_ok": false,
+ "errors": [
+  "non-finite scores for ['OR', 'IR', 'B'] on white noise of length 12000",
+  "non-finite scores for ['OR', 'IR', 'B'] on white noise of length 12000",
+  "non-finite scores for ['OR', 'IR', 'B'] on white noise of length 20480",
+  "non-finite scores for ['OR', 'IR', 'B'] on white noise of length 20480"
+ ],
+ "max_seconds_per_call": 0.002
+}

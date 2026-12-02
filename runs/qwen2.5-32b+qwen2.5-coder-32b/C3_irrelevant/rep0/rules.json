@@ -1,0 +1,61 @@
+{
+ "preprocessing": [
+  {
+   "step": "Perform spectral analysis on the accelerometer signal",
+   "purpose": "To identify characteristic frequencies and harmonics related to bearing faults",
+   "sources": []
+  },
+  {
+   "step": "Compute envelope spectrum of the signal",
+   "purpose": "To enhance detection of high-frequency components indicative of bearing faults",
+   "sources": []
+  },
+  {
+   "step": "Calculate kurtosis of the time-domain signal",
+   "purpose": "To detect impulsive behavior indicative of localized faults",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFO, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude at BPFO and its harmonics is significantly higher than baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.9,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFI, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude at BPFI and its harmonics is significantly higher than baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.9,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BSF, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude at BSF and its harmonics is significantly higher than baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.9,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Inner race faults may be harder to detect due to their proximity to the shaft and the resulting lower amplitude of the fault signature.",
+  "Outer race and ball faults may sometimes overlap in frequency, requiring careful analysis to distinguish them."
+ ]
+}

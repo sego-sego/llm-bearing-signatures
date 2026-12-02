@@ -1,0 +1,95 @@
+{
+ "preprocessing": [
+  {
+   "step": "Bandpass filter the accelerometer signal",
+   "purpose": "Reduce noise and focus on bearing frequencies.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Calculate the envelope spectrum",
+   "purpose": "Demodulate high-frequency resonances to reveal bearing fault frequencies.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009",
+    "gelman2013#002"
+   ]
+  },
+  {
+   "step": "Normalize the envelope spectrum amplitudes",
+   "purpose": "Account for varying signal strength due to load or speed.",
+   "sources": [
+    "bechhoefer2009#003"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant energy at BPFO and its harmonics (up to 5xBPFO).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr) around BPFO and its harmonics.",
+   "condition": "Amplitude of BPFO harmonic(s) exceeds 3 standard deviations above the mean amplitude of the baseline (healthy) spectrum at those frequencies.",
+   "tolerance": "+- 2% of BPFO",
+   "confidence": 0.8,
+   "sources": [
+    "bechhoefer2009#002",
+    "gelman2013#002",
+    "klein2011#004",
+    "nasa_cr1974#005"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant energy at BPFI and its harmonics (up to 5xBPFI).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr) around BPFI and its harmonics.",
+   "condition": "Amplitude of BPFI harmonic(s) exceeds 3 standard deviations above the mean amplitude of the baseline (healthy) spectrum at those frequencies.",
+   "tolerance": "+- 2% of BPFI",
+   "confidence": 0.75,
+   "sources": [
+    "bechhoefer2009#002",
+    "gelman2013#002",
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant energy at BSF and its harmonics (up to 5xBSF).",
+   "modulation": "Sidebands spaced by fundamental train frequency (FTF) around BSF and its harmonics.",
+   "condition": "Amplitude of BSF harmonic(s) exceeds 3 standard deviations above the mean amplitude of the baseline (healthy) spectrum at those frequencies.",
+   "tolerance": "+- 2% of BSF",
+   "confidence": 0.65,
+   "sources": [
+    "bechhoefer2009#002",
+    "klein2011#004"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "B",
+   "base_frequency": "2*BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of significant energy at 2*BSF.",
+   "modulation": "None",
+   "condition": "Amplitude of 2*BSF exceeds 2 standard deviations above the mean amplitude of the baseline (healthy) spectrum at that frequency.",
+   "tolerance": "+- 2% of 2*BSF",
+   "confidence": 0.7,
+   "sources": [
+    "klein2011#004"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be challenging when the shaft speed is low or the load is light, as the corresponding frequencies may be close. Ball faults can be difficult to detect if the impacts are weak or if the accelerometer is not optimally positioned. High levels of noise or interference can mask the fault frequencies."
+ ]
+}

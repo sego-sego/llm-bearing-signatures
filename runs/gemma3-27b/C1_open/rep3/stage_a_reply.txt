@@ -1,0 +1,61 @@
+```json
+{
+  "preprocessing": [
+    {"step": "Resample signal to a constant angular domain", "purpose": "Compensate for speed variations and align bearing events with angular position.", "sources": ["klein2011#003"]},
+    {"step": "Bandpass filter signal around hypothesized resonance frequency", "purpose": "Enhance bearing fault signals and reduce noise.", "sources": ["bechhoefer2009#002", "nasa_tm108491#009"]},
+    {"step": "Demodulate the filtered signal", "purpose": "Extract the envelope of the bearing fault signal.", "sources": ["bechhoefer2009#002", "gelman2013#002", "nasa_cr1974#005"]},
+    {"step": "Calculate the envelope spectrum", "purpose": "Visualize the modulated frequencies associated with bearing faults.", "sources": ["gelman2013#002", "nasa_tm108491#009"]}
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Presence of significant peaks at BPFO and its harmonics (2xBPFO, 3xBPFO).",
+      "modulation": "Sidebands spaced by shaft rotation frequency (fr) around BPFO harmonics.",
+      "condition": "Amplitude of BPFO and its harmonics is significantly higher (>= 3x) than the baseline amplitude measured on a healthy bearing.",
+      "tolerance": "+- 2%",
+      "confidence": 0.8,
+      "sources": ["bechhoefer2009#003", "gelman2013#002", "klein2011#004", "nasa_cr1974#005"]
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Presence of significant peaks at BPFI and its harmonics (2xBPFI, 3xBPFI).",
+      "modulation": "Sidebands spaced by shaft rotation frequency (fr) around BPFI harmonics.",
+      "condition": "Amplitude of BPFI and its harmonics is significantly higher (>= 3x) than the baseline amplitude measured on a healthy bearing.",
+      "tolerance": "+- 2%",
+      "confidence": 0.75,
+      "sources": ["bechhoefer2009#003", "gelman2013#002", "klein2011#004"]
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Presence of significant peaks at BSF and its harmonics (2xBSF, 3xBSF).",
+      "modulation": "Sidebands spaced by fundamental train frequency (FTF) around BSF harmonics.",
+      "condition": "Amplitude of BSF and its harmonics is significantly higher (>= 3x) than the baseline amplitude measured on a healthy bearing.",
+      "tolerance": "+- 2%",
+      "confidence": 0.6,
+      "sources": ["bechhoefer2009#003", "klein2011#004"]
+    },
+    {
+      "id": "R4",
+      "fault": "B",
+      "base_frequency": "FTF",
+      "domain": "spectrum",
+      "evidence": "Increased energy at FTF and its harmonics",
+      "modulation": "None",
+      "condition": "Amplitude of FTF and its harmonics is significantly higher (>= 2x) than the baseline amplitude measured on a healthy bearing.",
+      "tolerance": "+- 2%",
+      "confidence": 0.5,
+      "sources": []
+    }
+  ],
+  "caveats": ["Distinguishing between OR and IR faults can be challenging, especially at higher speeds, due to potential masking of frequencies and sidebands.  The accuracy of fault identification relies heavily on the precise calculation of bearing characteristic frequencies.  The presence of other rotating machinery components (gears, shafts) can introduce interfering frequencies that complicate the analysis."]
+}
+```

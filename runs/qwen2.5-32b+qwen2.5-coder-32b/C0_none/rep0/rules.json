@@ -1,0 +1,74 @@
+{
+ "preprocessing": [
+  {
+   "step": "apply high-pass filter",
+   "purpose": "remove low-frequency noise",
+   "sources": []
+  },
+  {
+   "step": "compute envelope spectrum",
+   "purpose": "detect modulated frequencies",
+   "sources": []
+  },
+  {
+   "step": "compute time-domain statistics",
+   "purpose": "detect non-stationary changes in signal",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics k*BPFO, k=1..3",
+   "modulation": "sidebands spaced by fr",
+   "condition": "amplitude of BPFO and its harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.85,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics k*BPFI, k=1..3",
+   "modulation": "sidebands spaced by fr",
+   "condition": "amplitude of BPFI and its harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.85,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "harmonics k*BSF, k=1..3",
+   "modulation": "sidebands spaced by fr",
+   "condition": "amplitude of BSF and its harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.85,
+   "sources": []
+  },
+  {
+   "id": "R4",
+   "fault": "IR",
+   "base_frequency": "FTF",
+   "domain": "spectrum",
+   "evidence": "fundamental and harmonics k*FTF, k=1..3",
+   "modulation": "none",
+   "condition": "amplitude of FTF and its harmonics significantly higher than healthy baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.75,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Inner race faults can be harder to detect due to the proximity to the shaft, which can mask the fault frequency.",
+  "Envelope spectrum analysis requires strong modulation which may not always be present.",
+  "Ball fault detection can be challenging if the fault frequency is close to a resonant frequency of the bearing."
+ ]
+}

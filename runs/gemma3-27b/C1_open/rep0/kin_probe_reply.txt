@@ -1,0 +1,8 @@
+```json
+{
+  "FTF": "fr*(D/d - 1)/2*cos(alpha)",
+  "BPFO": "fr*(D/d - 1)/2*cos(alpha)",
+  "BPFI": "fr*(D/d + 1)/2*cos(alpha)",
+  "BSF": "fr*(D/d)*(1 - cos(alpha))"
+}
+```

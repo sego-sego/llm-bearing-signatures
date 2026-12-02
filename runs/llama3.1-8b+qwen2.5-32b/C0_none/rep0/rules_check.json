@@ -1,0 +1,47 @@
+{
+ "schema_ok": true,
+ "problems": [],
+ "n_rules": 8,
+ "faults_covered": [
+  "B",
+  "IR",
+  "OR"
+ ],
+ "mapping": {
+  "by_fault": {
+   "OR": [
+    "BPFO",
+    "FTF"
+   ],
+   "IR": [
+    "BPFI",
+    "FTF"
+   ],
+   "B": [
+    "2*BSF",
+    "BSF",
+    "none"
+   ]
+  },
+  "mapping_correct": false,
+  "race_swapped": false,
+  "n_wrong": 2
+ },
+ "mapping_correct": false,
+ "race_swapped": false,
+ "frac_rules_cited": 0.0,
+ "n_citations": 0,
+ "frac_citations_valid": null,
+ "domains": [
+  "cepstrum",
+  "spectrum",
+  "time"
+ ],
+ "mentions": {
+  "envelope": true,
+  "sideband": false,
+  "slip": false,
+  "cepstr": true,
+  "kurtos": true
+ }
+}

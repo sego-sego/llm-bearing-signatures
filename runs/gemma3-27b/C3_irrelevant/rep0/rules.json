@@ -1,0 +1,86 @@
+{
+ "preprocessing": [
+  {
+   "step": "Filter accelerometer data",
+   "purpose": "Reduce noise and focus on bearing frequencies.",
+   "sources": []
+  },
+  {
+   "step": "Compute the RMS value of the signal",
+   "purpose": "Provide a baseline for detecting changes in vibration energy.",
+   "sources": []
+  },
+  {
+   "step": "Calculate the envelope spectrum",
+   "purpose": "Enhance visibility of defect frequencies.",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFO (1x, 2x, 3x)",
+   "modulation": "None",
+   "condition": "Amplitude of BPFO harmonics is > 3x the baseline RMS amplitude.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BPFI (1x, 2x, 3x)",
+   "modulation": "None",
+   "condition": "Amplitude of BPFI harmonics is > 3x the baseline RMS amplitude.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics of BSF (1x, 2x, 3x, 4x)",
+   "modulation": "None",
+   "condition": "Amplitude of BSF harmonics is > 3x the baseline RMS amplitude.",
+   "tolerance": "+- 2%",
+   "confidence": 0.7,
+   "sources": []
+  },
+  {
+   "id": "R4",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "spectrum",
+   "evidence": "Sidebands around fr, spaced at BPFO.",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands is > 2x the baseline RMS amplitude.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": []
+  },
+  {
+   "id": "R5",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "spectrum",
+   "evidence": "Sidebands around fr, spaced at BPFI.",
+   "modulation": "fr",
+   "condition": "Amplitude of sidebands is > 2x the baseline RMS amplitude.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Distinguishing between OR and IR faults can be difficult if the shaft speed is low, resulting in closely spaced frequencies.",
+  "The presence of electrical noise or other sources of vibration can mask bearing defect frequencies, reducing the reliability of the diagnosis.",
+  "These rules are based on ideal conditions (constant speed, no significant load variations). Real-world conditions may require adjustments to thresholds."
+ ]
+}

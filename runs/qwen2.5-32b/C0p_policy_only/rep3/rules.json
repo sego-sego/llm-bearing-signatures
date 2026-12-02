@@ -1,0 +1,60 @@
+{
+ "preprocessing": [
+  {
+   "step": "Band-pass filter the signal",
+   "purpose": "Isolate the frequency range of interest",
+   "sources": []
+  },
+  {
+   "step": "Compute the envelope spectrum",
+   "purpose": "Enhance the detection of modulated signals",
+   "sources": []
+  },
+  {
+   "step": "Compute the spectrum of the original signal",
+   "purpose": "Detect spectral lines directly",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "BPFO and its harmonics (k*BPFO, k=1..3)",
+   "modulation": "Expected sidebands at BPFO ± fr",
+   "condition": "Amplitude of BPFO and its harmonics is significantly higher than in the healthy baseline",
+   "tolerance": "±2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "BPFI and its harmonics (k*BPFI, k=1..3)",
+   "modulation": "Expected sidebands at BPFI ± fr",
+   "condition": "Amplitude of BPFI and its harmonics is significantly higher than in the healthy baseline",
+   "tolerance": "±2%",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "spectrum",
+   "evidence": "BSF and its harmonics (k*BSF, k=1..3)",
+   "modulation": "Expected sidebands at BSF ± FTF",
+   "condition": "Amplitude of BSF and its harmonics is significantly higher than in the healthy baseline",
+   "tolerance": "±2%",
+   "confidence": 0.7,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Distinguishing between outer and inner race faults can be difficult due to the overlapping spectral lines in the envelope spectrum. Ball fault detection can be complex due to the potential overlap with other fault frequencies."
+ ]
+}

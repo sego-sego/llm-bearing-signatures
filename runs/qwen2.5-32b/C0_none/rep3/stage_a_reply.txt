@@ -1,0 +1,56 @@
+{
+  "preprocessing": [
+    {
+      "step": "Apply band-pass filter",
+      "purpose": "Isolate the frequency band of interest containing the bearing fault frequencies",
+      "sources": []
+    },
+    {
+      "step": "Compute envelope spectrum",
+      "purpose": "Enhance the detection of high-frequency repetitive impacts",
+      "sources": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "fault": "OR",
+      "base_frequency": "BPFO",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFO, k=1..3",
+      "modulation": "Sidebands spaced by ±fr",
+      "condition": "Amplitude of k*BPFO harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "±2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R2",
+      "fault": "IR",
+      "base_frequency": "BPFI",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BPFI, k=1..3",
+      "modulation": "Sidebands spaced by ±fr",
+      "condition": "Amplitude of k*BPFI harmonics is significantly higher than in the healthy baseline",
+      "tolerance": "±2%",
+      "confidence": 0.8,
+      "sources": []
+    },
+    {
+      "id": "R3",
+      "fault": "B",
+      "base_frequency": "BSF",
+      "domain": "envelope_spectrum",
+      "evidence": "Harmonics k*BSF, k=1..3 and 2*BSF",
+      "modulation": "Sidebands spaced by ±fr",
+      "condition": "Amplitude of k*BSF harmonics and 2*BSF is significantly higher than in the healthy baseline",
+      "tolerance": "±2%",
+      "confidence": 0.7,
+      "sources": []
+    }
+  ],
+  "caveats": [
+    "Detecting inner race faults may be challenging if the rotational frequency (fr) is close to other significant frequencies in the spectrum, leading to potential interference.",
+    "Cage (FTF) faults can sometimes be confused with rolling element (BSF) faults due to their proximity in frequency space and similar modulation patterns."
+  ]
+}

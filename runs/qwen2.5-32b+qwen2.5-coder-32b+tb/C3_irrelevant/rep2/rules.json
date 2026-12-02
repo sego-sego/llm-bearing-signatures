@@ -1,0 +1,55 @@
+{
+ "preprocessing": [
+  {
+   "step": "Compute the envelope spectrum from the accelerometer signal",
+   "purpose": "To enhance the detection of fault-related modulation sidebands",
+   "sources": []
+  },
+  {
+   "step": "Compute the spectral lines for BPFO, BPFI, BSF, 2*BSF, FTF, and fr",
+   "purpose": "To identify characteristic frequencies related to potential bearing faults",
+   "sources": []
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFO, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of BPFO and its harmonics significantly higher than baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BPFI, k=1..3",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of BPFI and its harmonics significantly higher than baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Harmonics k*BSF, k=1..3 and 2*BSF",
+   "modulation": "Sidebands spaced by fr",
+   "condition": "Amplitude of BSF and its harmonics significantly higher than baseline",
+   "tolerance": "+-2% slip",
+   "confidence": 0.8,
+   "sources": []
+  }
+ ],
+ "caveats": [
+  "Detecting faults in the presence of high background noise or overlapping fault signatures can be challenging and may reduce the confidence of the diagnosis."
+ ]
+}

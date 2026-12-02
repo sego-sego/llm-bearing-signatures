@@ -1,0 +1,96 @@
+{
+ "preprocessing": [
+  {
+   "step": "Resample signal to constant angular increments.",
+   "purpose": "Account for potential speed variations and improve spectral resolution.",
+   "sources": [
+    "klein2011#003"
+   ]
+  },
+  {
+   "step": "Apply a bandpass filter.",
+   "purpose": "Reduce noise and focus on relevant frequencies.",
+   "sources": [
+    "peeters2016#003",
+    "nasa_tm108491#009"
+   ]
+  },
+  {
+   "step": "Calculate the envelope spectrum.",
+   "purpose": "Demodulate high-frequency resonance to reveal bearing defect frequencies.",
+   "sources": [
+    "bechhoefer2009#002",
+    "nasa_tm108491#009",
+    "gelman2013#002"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "fault": "OR",
+   "base_frequency": "BPFO",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at BPFO and its harmonics (up to 5th harmonic).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr).",
+   "condition": "Amplitude of BPFO and its harmonics is at least 3x higher than the baseline amplitude measured from a healthy bearing.",
+   "tolerance": "+- 2%",
+   "confidence": 0.8,
+   "sources": [
+    "nasa_tm108491#009",
+    "klein2011#004",
+    "gelman2013#002"
+   ]
+  },
+  {
+   "id": "R2",
+   "fault": "IR",
+   "base_frequency": "BPFI",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at BPFI and its harmonics (up to 5th harmonic).",
+   "modulation": "Sidebands spaced by shaft rotation frequency (fr).",
+   "condition": "Amplitude of BPFI and its harmonics is at least 3x higher than the baseline amplitude measured from a healthy bearing.",
+   "tolerance": "+- 2%",
+   "confidence": 0.75,
+   "sources": [
+    "nasa_tm108491#009",
+    "klein2011#004",
+    "gelman2013#002"
+   ]
+  },
+  {
+   "id": "R3",
+   "fault": "B",
+   "base_frequency": "BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at BSF and its harmonics (up to 5th harmonic).",
+   "modulation": "Sidebands spaced by fundamental train frequency (FTF).",
+   "condition": "Amplitude of BSF and its harmonics is at least 3x higher than the baseline amplitude measured from a healthy bearing.",
+   "tolerance": "+- 2%",
+   "confidence": 0.6,
+   "sources": [
+    "klein2011#004",
+    "nasa_tm108491#015"
+   ]
+  },
+  {
+   "id": "R4",
+   "fault": "B",
+   "base_frequency": "2*BSF",
+   "domain": "envelope_spectrum",
+   "evidence": "Presence of spectral lines at 2*BSF.",
+   "modulation": "None",
+   "condition": "Amplitude of 2*BSF is at least 2x higher than the baseline amplitude measured from a healthy bearing.",
+   "tolerance": "+- 2%",
+   "confidence": 0.65,
+   "sources": [
+    "klein2011#004"
+   ]
+  }
+ ],
+ "caveats": [
+  "Distinguishing between outer and inner race faults can be challenging when shaft speed is not constant.",
+  "Rolling element faults are often difficult to detect due to lower amplitudes and potential masking by other frequencies.",
+  "The accuracy of the rules depends heavily on the correct calculation of the bearing characteristic frequencies and the quality of the baseline data from the healthy bearing."
+ ]
+}
